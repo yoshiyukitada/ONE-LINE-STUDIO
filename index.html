@@ -3,106 +3,155 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ONE LINE STUDIO — Yoshiyuki Tada</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080808;color:#f5f5f5;
+ margin:0;background:#080808;color:#eee;
  font-family:Arial,Helvetica,sans-serif;
 }
 header{
- padding:24px 5%;display:flex;
- justify-content:space-between;align-items:center;
- border-bottom:1px solid #292929;
+ padding:25px 5%;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #292929;
 }
 .logo{font-size:16px;font-weight:bold;letter-spacing:2px}
 nav{display:flex;gap:22px}
 nav a{
- color:#999;text-decoration:none;font-size:10px;
- letter-spacing:2px;
+ color:#888;text-decoration:none;
+ font-size:10px;letter-spacing:2px;
 }
 .hero{
- min-height:48vh;display:flex;flex-direction:column;
- justify-content:center;padding:55px 6%;
- position:relative;overflow:hidden;
+ min-height:55vh;padding:70px 6%;
+ display:flex;flex-direction:column;
+ justify-content:center;position:relative;
+ overflow:hidden;
 }
-.hero canvas{
+#heroCanvas{
  position:absolute;inset:0;width:100%;height:100%;
 }
-.hero-content{position:relative;pointer-events:none}
+.heroText{position:relative;pointer-events:none}
 h1{
- font-size:clamp(48px,10vw,125px);
- line-height:.85;letter-spacing:-.08em;margin:0;
+ font-size:clamp(52px,11vw,140px);
+ line-height:.83;letter-spacing:-.085em;margin:0;
 }
-.subtitle{
- margin-top:30px;font-size:11px;
- letter-spacing:3px;color:#aaa;
+.sub{
+ margin-top:35px;font-size:11px;
+ letter-spacing:3px;color:#999;
 }
 .info{
  padding:22px 6%;border-top:1px solid #292929;
- color:#888;font-size:10px;letter-spacing:2px;
+ color:#777;font-size:10px;letter-spacing:2px;
 }
-.section{padding:55px 6%}
-.section h2{
- font-size:12px;font-weight:normal;
- letter-spacing:3px;margin:0 0 28px;
+.section{padding:65px 6%}
+.sectionTitle{
+ font-size:11px;letter-spacing:3px;
+ color:#aaa;margin-bottom:35px;
 }
-.works{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px;
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:35px 18px;
 }
-.work{cursor:pointer;min-width:0}
-.art{
- width:100%;aspect-ratio:4/3;
- background:#111;display:block;
+.work{
+ cursor:pointer;min-width:0;
 }
-.work-info{
+.preview{
+ height:auto;aspect-ratio:16/9;
+ background:#141414;
+ border:1px solid #252525;
+ display:flex;align-items:center;
+ justify-content:center;
+ overflow:hidden;position:relative;
+ transition:background .4s;
+}
+.preview:before{
+ content:"";position:absolute;
+ width:65%;height:65%;
+ border:1px solid #555;
+ transform:rotate(35deg);
+ transition:transform 1.5s;
+}
+.preview:after{
+ content:"";position:absolute;
+ width:35%;height:35%;
+ border:1px solid #888;
+ border-radius:50%;
+ transition:transform 1.5s;
+}
+.work:nth-child(3n+2) .preview:before{
+ border-radius:50%;transform:rotate(0deg);
+}
+.work:nth-child(3n) .preview:after{
+ width:55%;height:1px;
+ border:0;background:#aaa;
+ border-radius:0;
+}
+.work:hover .preview:before{
+ transform:rotate(130deg) scale(1.2);
+}
+.work:hover .preview:after{
+ transform:scale(1.7);
+}
+.preview span{
+ z-index:1;font-size:9px;
+ letter-spacing:3px;color:#aaa;
+}
+.workInfo{
  display:flex;justify-content:space-between;
- padding:12px 0 20px;
- font-size:11px;letter-spacing:2px;
+ padding-top:13px;font-size:11px;
+ letter-spacing:1.5px;
 }
-.work-info span:last-child{color:#777}
-.work:hover .work-info{color:#aaa}
+.workInfo small{color:#666;font-size:9px}
+.work:hover .workInfo{color:#aaa}
 .about{
- padding:65px 6%;border-top:1px solid #292929;
+ padding:65px 6%;
+ border-top:1px solid #292929;
 }
 .about h2{
  font-size:11px;letter-spacing:3px;font-weight:normal;
 }
 .about p{
- color:#999;font-size:13px;line-height:2;
- max-width:500px;
+ max-width:500px;color:#999;
+ font-size:13px;line-height:2.2;
 }
 footer{
  padding:30px 6%;border-top:1px solid #292929;
- color:#777;font-size:10px;letter-spacing:2px;
+ color:#666;font-size:10px;letter-spacing:2px;
 }
+
+/* Full screen viewer */
 #viewer{
  display:none;position:fixed;inset:0;
- background:#050505;z-index:10;
+ background:#050505;z-index:100;
 }
 #viewer.show{display:block}
-#big{
- width:100%;height:100%;display:block;
- touch-action:none;
+#frame{
+ width:100%;height:100%;
+ border:0;display:block;background:#080808;
 }
 #close{
- position:absolute;top:22px;right:25px;
- background:none;border:0;color:white;
- font-size:30px;cursor:pointer;z-index:12;
+ position:absolute;right:18px;top:15px;
+ z-index:102;width:42px;height:42px;
+ border:1px solid #555;border-radius:50%;
+ background:rgba(0,0,0,.65);
+ color:white;font-size:25px;cursor:pointer;
 }
-#caption{
- position:absolute;bottom:24px;left:25px;
- font-size:10px;letter-spacing:3px;
- color:#aaa;pointer-events:none;
+#external{
+ position:absolute;bottom:18px;right:20px;
+ z-index:102;color:#ccc;
+ background:rgba(0,0,0,.65);
+ padding:10px 14px;
+ text-decoration:none;font-size:10px;
+ letter-spacing:1px;border:1px solid #555;
 }
 @media(max-width:600px){
  header{padding:20px 5%}
- nav{gap:12px}
+ nav{gap:13px}
  nav a{font-size:9px}
  .hero{min-height:48vh}
- .works{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr;gap:28px}
  .section{padding:45px 5%}
 }
 </style>
@@ -118,243 +167,132 @@ footer{
 </header>
 
 <section class="hero">
- <canvas id="heroArt"></canvas>
- <div class="hero-content">
+ <canvas id="heroCanvas"></canvas>
+ <div class="heroText">
   <h1>GENERATIVE<br>ART.</h1>
-  <div class="subtitle">
+  <div class="sub">
    MOVING IMAGES / VISUAL EXPERIMENTS
   </div>
  </div>
 </section>
 
-<div class="info">YOSHIYUKI TADA — JAPAN</div>
+<div class="info">YOSHIYUKI TADA — JAPAN / 2026</div>
 
 <section class="section" id="works">
- <h2>SELECTED EXPERIMENTS — 2026</h2>
- <div class="works">
-
-  <div class="work" onclick="openArt(1)">
-   <canvas class="art" data-art="1"></canvas>
-   <div class="work-info">
-    <span>001 — FLOW</span><span>↗ FULLSCREEN</span>
-   </div>
-  </div>
-
-  <div class="work" onclick="openArt(2)">
-   <canvas class="art" data-art="2"></canvas>
-   <div class="work-info">
-    <span>002 — PIXEL</span><span>↗ FULLSCREEN</span>
-   </div>
-  </div>
-
-  <div class="work" onclick="openArt(3)">
-   <canvas class="art" data-art="3"></canvas>
-   <div class="work-info">
-    <span>003 — DOTS</span><span>↗ FULLSCREEN</span>
-   </div>
-  </div>
-
-  <div class="work" onclick="openArt(4)">
-   <canvas class="art" data-art="4"></canvas>
-   <div class="work-info">
-    <span>004 — RHYTHM</span><span>↗ FULLSCREEN</span>
-   </div>
-  </div>
-
+ <div class="sectionTitle">
+  SELECTED WORKS — 2026 / 01—10
  </div>
+
+ <div class="grid" id="gallery"></div>
 </section>
 
 <section class="about" id="about">
  <h2>ABOUT</h2>
  <p>
- Exploring the relationship between lines,
- movement, rhythm and algorithms.
- <br><br>
  Generative Art / Moving Images /
  Visual Experiments.
  <br><br>
- YOSHIYUKI TADA
+ Exploring the relationship between
+ lines, movement, rhythm and algorithms.
+ <br><br>
+ YOSHIYUKI TADA — JAPAN
  </p>
 </section>
 
-<footer>ONE LINE STUDIO © YOSHIYUKI TADA</footer>
+<footer>
+ ONE LINE STUDIO © YOSHIYUKI TADA
+</footer>
 
 <div id="viewer">
- <button id="close" onclick="closeArt()">×</button>
- <canvas id="big"></canvas>
- <div id="caption">ONE LINE STUDIO</div>
+ <button id="close" onclick="closeWork()" aria-label="Close">×</button>
+ <iframe id="frame" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+ <a id="external" target="_blank" rel="noopener">OPEN ORIGINAL ↗</a>
 </div>
 
 <script>
-let time=0;
-let mouse={x:.5,y:.5};
-let active=0;
-let big=document.getElementById("big");
-let ctx=big.getContext("2d");
-let hero=document.getElementById("heroArt");
-let hctx=hero.getContext("2d");
+const works=[
+ {name:"PIXEL PAUSE",url:"https://yoshiyukitada.github.io/PIXEL-PAUSE/"},
+ {name:"SQUARES IN MOTION",url:"https://yoshiyukitada.github.io/squares-in-motion/"},
+ {name:"AIR / MOTION",url:"https://yoshiyukitada.github.io/air-motion/"},
+ {name:"RED QUADRANT — 08",url:"https://yoshiyukitada.github.io/red-quadrant-08/"},
+ {name:"WIND / ROTATION",url:"https://yoshiyukitada.github.io/WIND-ROTATION/"},
+ {name:"COLOR FIELDS",url:"https://yoshiyukitada.github.io/color-fields/"},
+ {name:"MONDRIAN COLOR STUDY",url:"https://yoshiyukitada.github.io/mondrian-color-study/"},
+ {name:"ANOMALY",url:"https://yoshiyukitada.github.io/ANOMALY/"},
+ {name:"ORDER",url:"https://yoshiyukitada.github.io/ORDER/"},
+ {name:"MOVING EYES",url:"https://yoshiyukitada.github.io/moving-eyes/"}
+];
 
-function fit(c){
- let r=c.getBoundingClientRect();
- let d=Math.min(devicePixelRatio||1,2);
- c.width=Math.max(1,Math.floor(r.width*d));
- c.height=Math.max(1,Math.floor(r.height*d));
- return {w:c.width,h:c.height};
-}
+const gallery=document.getElementById("gallery");
 
-function draw(id,c,t,mx=.5,my=.5){
- let g=c.getContext("2d");
- let w=c.width,h=c.height;
- if(!w||!h)return;
- g.clearRect(0,0,w,h);
+works.forEach((work,i)=>{
+ const card=document.createElement("div");
+ card.className="work";
+ card.innerHTML=`
+  <div class="preview">
+   <span>EXPERIMENT / ${String(i+1).padStart(2,"0")}</span>
+  </div>
+  <div class="workInfo">
+   <span>${String(i+1).padStart(2,"0")} — ${work.name}</span>
+   <small>↗ VIEW</small>
+  </div>
+ `;
+ card.addEventListener("click",()=>openWork(i));
+ gallery.appendChild(card);
+});
 
- if(id===1){
-  g.fillStyle="#080808";
-  g.fillRect(0,0,w,h);
-  for(let j=0;j<42;j++){
-   g.beginPath();
-   for(let x=0;x<=w;x+=4){
-    let y=h*.5+j*4-h*.21+
-    Math.sin(x*.008+t*.4+j*.12)*h*.10+
-    Math.sin(x*.003-t*.3+j*.2)*h*.07+
-    Math.sin(x*.012+t*.2)*h*.025+
-    (mx-.5)*h*.05;
-    if(x===0)g.moveTo(x,y);
-    else g.lineTo(x,y);
-   }
-   g.strokeStyle=`rgba(255,255,255,${.12+j*.008})`;
-   g.lineWidth=Math.max(1,w*.0008);
-   g.stroke();
-  }
- }
-
- if(id===2){
-  g.fillStyle="#101010";
-  g.fillRect(0,0,w,h);
-  let cols=10,rows=7;
-  let cw=w/cols,ch=h/rows;
-  let colors=["#e9e5d9","#d82925","#f1c832","#2257a1","#111111"];
-  for(let y=0;y<rows;y++){
-   for(let x=0;x<cols;x++){
-    let v=Math.sin(x*2.1+y*1.7+t*.45+
-      Math.sin(t*.3+x)*.8);
-    let n=Math.floor((v+1)*2.5);
-    let shift=Math.sin(t*.3+x*.4+y*.2);
-    if(Math.abs(shift)<.18)n=0;
-    g.fillStyle=colors[Math.min(4,n)];
-    g.fillRect(x*cw+2,y*ch+2,cw-4,ch-4);
-   }
-  }
- }
-
- if(id===3){
-  g.fillStyle="#050505";
-  g.fillRect(0,0,w,h);
-  for(let i=0;i<500;i++){
-   let x=(i*73.17)%w;
-   let y=(i*137.31)%h;
-   let wave=Math.sin(t*.5+i*.07);
-   x+=Math.sin(t*.25+i*.1)*w*.025;
-   y+=Math.cos(t*.2+i*.13)*h*.025;
-   let size=1.2+Math.abs(wave)*3.5;
-   g.beginPath();
-   g.arc(x,y,size,0,Math.PI*2);
-   g.fillStyle=`rgba(255,255,255,${.2+Math.abs(wave)*.7})`;
-   g.fill();
-  }
-  g.beginPath();
-  g.arc(w*mx,h*my,Math.min(w,h)*.08,0,Math.PI*2);
-  g.strokeStyle="rgba(255,255,255,.2)";
-  g.lineWidth=1;
-  g.stroke();
- }
-
- if(id===4){
-  g.fillStyle="#090909";
-  g.fillRect(0,0,w,h);
-  let size=Math.min(w,h)*.14;
-  for(let y=0;y<7;y++){
-   for(let x=0;x<9;x++){
-    let a=Math.sin(t*.55+x*.65+y*.4);
-    let r=size*(.25+Math.abs(a)*.55);
-    let px=x*w/8;
-    let py=y*h/6;
-    g.save();
-    g.translate(px,py);
-    g.rotate(a*.7);
-    g.strokeStyle=`rgba(255,255,255,${.25+Math.abs(a)*.6})`;
-    g.lineWidth=1.5;
-    g.strokeRect(-r,-r,r*2,r*2);
-    g.restore();
-   }
-  }
- }
-}
-
-function loop(){
- time+=.012;
- let r=hero.getBoundingClientRect();
- let d=Math.min(devicePixelRatio||1,2);
- if(hero.width!==Math.floor(r.width*d)||
-    hero.height!==Math.floor(r.height*d)){
-  fit(hero);
- }
- draw(1,hero,time,.5,.5);
-
- document.querySelectorAll(".art").forEach(c=>{
-  let a=Number(c.dataset.art);
-  let b=c.getBoundingClientRect();
-  if(!b.width)return;
-  let d=Math.min(devicePixelRatio||1,2);
-  if(c.width!==Math.floor(b.width*d)||
-     c.height!==Math.floor(b.height*d))fit(c);
-  draw(a,c,time);
- });
-
- if(active){
-  let b=big.getBoundingClientRect();
-  let d=Math.min(devicePixelRatio||1,2);
-  if(big.width!==Math.floor(b.width*d)||
-     big.height!==Math.floor(b.height*d))fit(big);
-  draw(active,big,time,mouse.x,mouse.y);
- }
- requestAnimationFrame(loop);
-}
-
-function openArt(id){
- active=id;
- mouse={x:.5,y:.5};
+function openWork(i){
+ const work=works[i];
+ document.getElementById("frame").src=work.url;
+ document.getElementById("external").href=work.url;
  document.getElementById("viewer").classList.add("show");
- document.getElementById("caption").textContent=
- ["","001 — FLOW","002 — PIXEL","003 — DOTS","004 — RHYTHM"][id];
  document.body.style.overflow="hidden";
- fit(big);
 }
 
-function closeArt(){
- active=0;
+function closeWork(){
  document.getElementById("viewer").classList.remove("show");
+ document.getElementById("frame").src="about:blank";
  document.body.style.overflow="";
 }
 
-big.addEventListener("pointermove",e=>{
- let r=big.getBoundingClientRect();
- mouse.x=(e.clientX-r.left)/r.width;
- mouse.y=(e.clientY-r.top)/r.height;
-});
-
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeArt();
+ if(e.key==="Escape")closeWork();
 });
 
-window.addEventListener("resize",()=>{
- fit(hero);
- document.querySelectorAll(".art").forEach(fit);
- if(active)fit(big);
-});
+// Animated hero
+const canvas=document.getElementById("heroCanvas");
+const ctx=canvas.getContext("2d");
+let t=0;
 
-fit(hero);
-loop();
+function resize(){
+ const d=Math.min(devicePixelRatio||1,2);
+ canvas.width=canvas.clientWidth*d;
+ canvas.height=canvas.clientHeight*d;
+}
+window.addEventListener("resize",resize);
+resize();
+
+function animate(){
+ const w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);
+
+ for(let i=0;i<35;i++){
+  ctx.beginPath();
+  for(let x=0;x<=w;x+=5){
+   let y=h*.5+
+    Math.sin(x*.006+t+i*.13)*h*.15+
+    Math.sin(x*.002-t*.4+i*.2)*h*.12;
+   if(x===0)ctx.moveTo(x,y);
+   else ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle=`rgba(255,255,255,${.08+i*.006})`;
+  ctx.lineWidth=1;
+  ctx.stroke();
+ }
+ t+=.008;
+ requestAnimationFrame(animate);
+}
+animate();
 </script>
 </body>
 </html>
