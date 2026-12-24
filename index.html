@@ -276,7 +276,7 @@ footer{
 
   <div class="section-heading">
     <h2>SELECTED WORKS</h2>
-    <span>01 — 13</span>
+    <span>01 — 12</span>
   </div>
 
   <div class="gallery" id="gallery"></div>
@@ -396,13 +396,6 @@ url:"https://yoshiyukitada.github.io/NEON-FLOW/"
 name:"LIQUID FLOW",
 category:"GENERATIVE ART",
 url:"https://yoshiyukitada.github.io/LIQUID-FLOW/"
-},
-
-{
-name:"CONCRETE PULSE 003",
-category:"GENERATIVE ART / SOUND VISUAL",
-url:"https://yoshiyukitada.github.io/CONCRETE-PULSE-003/",
-alwaysOn:true
 }
 
 ];
@@ -424,7 +417,7 @@ works.forEach((work,index)=>{
   frame.src=work.url;
   frame.title=work.name;
   frame.tabIndex=-1;
-  frame.setAttribute("loading",work.alwaysOn?"eager":"lazy");
+  frame.setAttribute("loading","lazy");
 
   thumb.appendChild(frame);
 
