@@ -26,6 +26,7 @@ nav a{
   letter-spacing:2px;
 }
 nav a:hover{color:white}
+
 .hero{
   min-height:55vh;padding:70px 6%;display:flex;
   align-items:center;position:relative;overflow:hidden;
@@ -69,7 +70,9 @@ h1{
   content:"";position:absolute;inset:0;
   background:transparent;transition:background .3s;
 }
-.work:hover .preview::after{background:rgba(255,255,255,.06)}
+.work:hover .preview::after{
+  background:rgba(255,255,255,.06);
+}
 .workInfo{
   display:flex;justify-content:space-between;
   align-items:center;gap:10px;padding-top:14px;
@@ -77,15 +80,20 @@ h1{
 }
 .workInfo small{color:#777;font-size:9px;white-space:nowrap}
 .work:hover .workInfo{color:#aaa}
+
 .about{padding:70px 6%;border-top:1px solid #292929}
 .about h2{font-size:11px;letter-spacing:3px;font-weight:normal}
 .about p{
   max-width:500px;color:#999;font-size:13px;line-height:2.2;
 }
+.about a{color:#aaa;text-decoration:none}
+.about a:hover{color:white}
+
 footer{
   padding:30px 6%;border-top:1px solid #292929;
   color:#666;font-size:10px;letter-spacing:2px;
 }
+
 #viewer{
   display:none;position:fixed;inset:0;
   background:#050505;z-index:100;
@@ -107,6 +115,7 @@ footer{
   padding:12px 15px;text-decoration:none;
   font-size:10px;letter-spacing:1px;border:1px solid #555;
 }
+
 @media(max-width:600px){
   header{height:65px;padding:0 5%}
   nav{gap:13px}
@@ -141,7 +150,7 @@ footer{
 
 <section class="section" id="works">
   <div class="sectionTitle" id="workCount">
-    SELECTED WORKS — 01 / 11
+    SELECTED WORKS — 01 / 12
   </div>
   <div class="grid" id="gallery"></div>
 </section>
@@ -200,51 +209,69 @@ footer{
 /* WORKS */
 
 const works=[
+
   {
     name:"PIXEL PAUSE",
     url:"https://yoshiyukitada.github.io/PIXEL-PAUSE/"
   },
+
   {
     name:"SQUARES IN MOTION",
     url:"https://yoshiyukitada.github.io/squares-in-motion/"
   },
+
   {
     name:"AIR / MOTION",
     url:"https://yoshiyukitada.github.io/air-motion/"
   },
+
   {
     name:"RED QUADRANT — 08",
     url:"https://yoshiyukitada.github.io/red-quadrant-08/"
   },
+
   {
     name:"WIND / ROTATION",
     url:"https://yoshiyukitada.github.io/WIND-ROTATION/"
   },
+
   {
     name:"COLOR FIELDS",
     url:"https://yoshiyukitada.github.io/color-fields/"
   },
+
   {
     name:"MONDRIAN COLOR STUDY",
     url:"https://yoshiyukitada.github.io/mondrian-color-study/"
   },
+
   {
     name:"ANOMALY",
     url:"https://yoshiyukitada.github.io/ANOMALY/"
   },
+
   {
     name:"ORDER",
     url:"https://yoshiyukitada.github.io/ORDER/"
   },
+
   {
     name:"MOVING EYES",
     url:"https://yoshiyukitada.github.io/moving-eyes/"
   },
+
   {
     name:"NEON FLOW",
     url:"https://yoshiyukitada.github.io/NEON-FLOW/"
+  },
+
+  {
+    name:"LIQUID FLOW",
+    url:"https://yoshiyukitada.github.io/LIQUID-FLOW/"
   }
+
 ];
+
 
 /* GALLERY */
 
@@ -254,6 +281,7 @@ document.getElementById("workCount").textContent=
   "SELECTED WORKS — 01 / "+String(works.length).padStart(2,"0");
 
 works.forEach((work,i)=>{
+
   const card=document.createElement("div");
   card.className="work";
 
@@ -273,19 +301,26 @@ works.forEach((work,i)=>{
   info.className="workInfo";
 
   const name=document.createElement("span");
-  name.textContent=String(i+1).padStart(2,"0")+" — "+work.name;
+  name.textContent=
+    String(i+1).padStart(2,"0")+" — "+work.name;
 
   const view=document.createElement("small");
   view.textContent="↗ VIEW";
 
   info.appendChild(name);
   info.appendChild(view);
+
   card.appendChild(preview);
   card.appendChild(info);
 
-  card.addEventListener("click",()=>openWork(i));
+  card.addEventListener("click",()=>{
+    openWork(i);
+  });
+
   gallery.appendChild(card);
+
 });
+
 
 /* FULL SCREEN VIEWER */
 
@@ -294,17 +329,24 @@ const frame=document.getElementById("frame");
 const external=document.getElementById("external");
 
 function openWork(i){
+
   const work=works[i];
+
   frame.src=work.url;
   external.href=work.url;
+
   viewer.classList.add("show");
   document.body.style.overflow="hidden";
+
 }
 
 function closeWork(){
+
   viewer.classList.remove("show");
   frame.src="about:blank";
+
   document.body.style.overflow="";
+
 }
 
 document.getElementById("close")
@@ -314,30 +356,39 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape")closeWork();
 });
 
+
 /* HERO GENERATIVE ART */
 
 const canvas=document.getElementById("heroCanvas");
 const ctx=canvas.getContext("2d");
+
 let t=0;
 
 function resize(){
+
   const d=Math.min(window.devicePixelRatio||1,2);
+
   canvas.width=canvas.clientWidth*d;
   canvas.height=canvas.clientHeight*d;
+
 }
 
 window.addEventListener("resize",resize);
 resize();
 
 function animate(){
+
   const w=canvas.width;
   const h=canvas.height;
+
   ctx.clearRect(0,0,w,h);
 
   for(let i=0;i<35;i++){
+
     ctx.beginPath();
 
     for(let x=0;x<=w;x+=5){
+
       const y=
         h*.5+
         Math.sin(x*.006+t+i*.13)*h*.15+
@@ -345,18 +396,23 @@ function animate(){
 
       if(x===0)ctx.moveTo(x,y);
       else ctx.lineTo(x,y);
+
     }
 
     ctx.strokeStyle=`rgba(255,255,255,${.08+i*.006})`;
     ctx.lineWidth=1;
     ctx.stroke();
+
   }
 
   t+=.008;
+
   requestAnimationFrame(animate);
+
 }
 
 animate();
+
 </script>
 
 </body>
