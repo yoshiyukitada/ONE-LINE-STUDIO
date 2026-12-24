@@ -9,10 +9,7 @@
 
 <style>
 *{box-sizing:border-box}
-
-html{
-  scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth}
 
 body{
   margin:0;
@@ -58,14 +55,10 @@ header{
   inset:0;
   width:100%;
   height:100%;
-  opacity:.35;
-  pointer-events:none;
+  opacity:.45;
 }
 
-.hero-content{
-  position:relative;
-  z-index:1;
-}
+.hero-content{position:relative;z-index:1}
 
 .hero h1{
   font-size:clamp(38px,8vw,100px);
@@ -82,9 +75,7 @@ header{
   line-height:2;
 }
 
-.section{
-  padding:65px 5%;
-}
+.section{padding:65px 5%}
 
 .section-heading{
   display:flex;
@@ -125,34 +116,6 @@ header{
   background:#111;
   overflow:hidden;
   position:relative;
-  isolation:isolate;
-}
-
-.thumb::before,
-.thumb::after{
-  content:"";
-  position:absolute;
-  pointer-events:none;
-  z-index:1;
-}
-
-.thumb::before{
-  width:45%;
-  height:45%;
-  left:27%;
-  top:27%;
-  border:1px solid rgba(255,255,255,.2);
-  transform:rotate(35deg);
-}
-
-.thumb::after{
-  width:25%;
-  height:25%;
-  left:37%;
-  top:37%;
-  background:rgba(255,255,255,.06);
-  border-radius:50%;
-  filter:blur(8px);
 }
 
 .thumb iframe{
@@ -166,18 +129,6 @@ header{
   transform-origin:top left;
   pointer-events:none;
   background:#080808;
-}
-
-.work:nth-child(3n+1) .thumb{
-  background:linear-gradient(135deg,#101010,#252525,#090909);
-}
-
-.work:nth-child(3n+2) .thumb{
-  background:linear-gradient(135deg,#171717,#101820,#090909);
-}
-
-.work:nth-child(3n) .thumb{
-  background:linear-gradient(135deg,#171313,#262020,#090909);
 }
 
 .work-info{
@@ -200,6 +151,57 @@ header{
 
 .work:hover .thumb{
   outline:1px solid #777;
+}
+
+/* PAGINATION */
+
+.pagination{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin-top:55px;
+  padding-top:25px;
+  border-top:1px solid #333;
+}
+
+.page-button{
+  width:38px;
+  height:38px;
+  border:1px solid #444;
+  background:transparent;
+  color:#999;
+  font-size:11px;
+  cursor:pointer;
+  font-family:Arial,sans-serif;
+}
+
+.page-button.active{
+  background:#f2f2f2;
+  color:#080808;
+  border-color:#f2f2f2;
+}
+
+.page-button:hover{
+  border-color:#fff;
+  color:#fff;
+}
+
+.page-button.active:hover{
+  color:#080808;
+}
+
+.page-arrow{
+  border:0;
+  font-size:17px;
+}
+
+.page-info{
+  text-align:center;
+  color:#666;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:17px;
 }
 
 .about{
@@ -303,10 +305,6 @@ footer{
   .about p{font-size:12px}
   footer{font-size:8px}
 }
-
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-}
 </style>
 </head>
 
@@ -333,6 +331,12 @@ footer{
   </div>
 
   <div class="gallery" id="gallery"></div>
+
+  <div class="pagination" id="pagination"></div>
+
+  <div class="page-info" id="pageInfo">
+    PAGE 01 / 03
+  </div>
 
 </section>
 
@@ -379,7 +383,7 @@ footer{
 
 <script>
 
-/* WORKS */
+/* WORK DATA */
 
 const works = [
 
@@ -458,11 +462,21 @@ url:"https://yoshiyukitada.github.io/LIQUID-FLOW/"
 ];
 
 
-/* GALLERY */
+/* PAGINATION */
+
+const itemsPerPage=4;
+const totalPages=Math.ceil(works.length/itemsPerPage);
+
+let currentPage=1;
 
 const gallery=document.getElementById("gallery");
+const pagination=document.getElementById("pagination");
+const pageInfo=document.getElementById("pageInfo");
 
-works.forEach((work,index)=>{
+
+/* CREATE WORK CARD */
+
+function createCard(work,index){
 
   const number=String(index+1).padStart(2,"0");
 
@@ -471,10 +485,6 @@ works.forEach((work,index)=>{
 
   const thumb=document.createElement("div");
   thumb.className="thumb";
-
-  // URLだけ保持。まだ作品ページは読み込まない
-  thumb.dataset.url=work.url;
-  thumb.dataset.title=work.name;
 
   const info=document.createElement("div");
   info.className="work-info";
@@ -495,73 +505,107 @@ works.forEach((work,index)=>{
     openViewer(work);
   });
 
-  gallery.appendChild(card);
-
-});
-
-
-/* LAZY LOAD THUMBNAILS */
-
-function loadThumbnail(thumb){
-
-  if(thumb.querySelector("iframe")) return;
-
+  // Only the currently displayed four works load
   const frame=document.createElement("iframe");
 
-  frame.src=thumb.dataset.url;
-  frame.title=thumb.dataset.title;
+  frame.src=work.url;
+  frame.title=work.name;
   frame.tabIndex=-1;
-  frame.loading="lazy";
+  frame.loading="eager";
 
   thumb.appendChild(frame);
 
+  return card;
 }
 
-function unloadThumbnail(thumb){
 
-  const frame=thumb.querySelector("iframe");
+/* DISPLAY CURRENT PAGE */
 
-  if(frame){
-    frame.src="about:blank";
-    frame.remove();
+function showPage(page){
+
+  currentPage=page;
+
+  // Remove previous four works and their iframes
+  gallery.innerHTML="";
+
+  const start=(page-1)*itemsPerPage;
+  const end=Math.min(start+itemsPerPage,works.length);
+
+  for(let i=start;i<end;i++){
+
+    gallery.appendChild(createCard(works[i],i));
+
   }
 
+  updatePagination();
+
+  pageInfo.textContent=
+    `PAGE ${String(page).padStart(2,"0")} / ${String(totalPages).padStart(2,"0")}`;
+
+  // Return to the works section
+  document.querySelector(".section").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
 }
 
-const thumbs=document.querySelectorAll(".thumb");
 
-if("IntersectionObserver" in window){
+/* PAGINATION BUTTONS */
 
-  const thumbObserver=new IntersectionObserver((entries)=>{
+function updatePagination(){
 
-    entries.forEach(entry=>{
+  pagination.innerHTML="";
 
-      const thumb=entry.target;
+  // Previous
+  const prev=document.createElement("button");
+  prev.className="page-button page-arrow";
+  prev.textContent="‹";
+  prev.setAttribute("aria-label","Previous page");
+  prev.disabled=currentPage===1;
 
-      if(entry.isIntersecting){
-        loadThumbnail(thumb);
-      }else{
-        unloadThumbnail(thumb);
-      }
+  prev.style.opacity=currentPage===1?".3":"1";
 
+  prev.addEventListener("click",()=>{
+    if(currentPage>1) showPage(currentPage-1);
+  });
+
+  pagination.appendChild(prev);
+
+  // Page numbers
+  for(let i=1;i<=totalPages;i++){
+
+    const button=document.createElement("button");
+
+    button.className="page-button";
+    button.textContent=String(i).padStart(2,"0");
+
+    if(i===currentPage){
+      button.classList.add("active");
+    }
+
+    button.addEventListener("click",()=>{
+      if(i!==currentPage) showPage(i);
     });
 
-  },{
-    rootMargin:"150px 0px",
-    threshold:0
+    pagination.appendChild(button);
+
+  }
+
+  // Next
+  const next=document.createElement("button");
+  next.className="page-button page-arrow";
+  next.textContent="›";
+  next.setAttribute("aria-label","Next page");
+  next.disabled=currentPage===totalPages;
+
+  next.style.opacity=currentPage===totalPages?".3":"1";
+
+  next.addEventListener("click",()=>{
+    if(currentPage<totalPages) showPage(currentPage+1);
   });
 
-  thumbs.forEach(thumb=>{
-    thumbObserver.observe(thumb);
-  });
-
-}else{
-
-  // 古いブラウザ用
-  // iframeを一斉に読み込まない
-  thumbs.forEach((thumb,index)=>{
-    if(index<2) loadThumbnail(thumb);
-  });
+  pagination.appendChild(next);
 
 }
 
@@ -600,7 +644,7 @@ document.addEventListener("keydown",(e)=>{
 });
 
 
-/* LIGHTWEIGHT HERO ANIMATION */
+/* HERO ANIMATION - ORIGINAL DESIGN */
 
 const canvas=document.getElementById("heroCanvas");
 const ctx=canvas.getContext("2d");
@@ -608,7 +652,6 @@ const ctx=canvas.getContext("2d");
 let particles=[];
 let heroWidth=0;
 let heroHeight=0;
-let lastFrame=0;
 
 function resizeHero(){
 
@@ -617,40 +660,29 @@ function resizeHero(){
   heroWidth=rect.width;
   heroHeight=rect.height;
 
-  const dpr=Math.min(window.devicePixelRatio||1,1.5);
+  canvas.width=heroWidth*devicePixelRatio;
+  canvas.height=heroHeight*devicePixelRatio;
 
-  canvas.width=heroWidth*dpr;
-  canvas.height=heroHeight*dpr;
-
-  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.setTransform(
+    devicePixelRatio,0,0,devicePixelRatio,0,0
+  );
 
   particles=[];
 
-  // 45個から16個に削減
-  for(let i=0;i<16;i++){
+  for(let i=0;i<45;i++){
 
     particles.push({
       x:Math.random()*heroWidth,
       y:Math.random()*heroHeight,
-      speed:0.15+Math.random()*0.3,
-      size:1+Math.random()*1.5
+      speed:0.15+Math.random()*0.4,
+      size:1+Math.random()*2
     });
 
   }
 
 }
 
-function animateHero(timestamp){
-
-  requestAnimationFrame(animateHero);
-
-  // 約25fpsに制限
-  if(timestamp-lastFrame<40) return;
-
-  lastFrame=timestamp;
-
-  // 非表示タブでは描画しない
-  if(document.hidden) return;
+function animateHero(){
 
   ctx.clearRect(0,0,heroWidth,heroHeight);
 
@@ -668,13 +700,19 @@ function animateHero(timestamp){
 
   });
 
+  requestAnimationFrame(animateHero);
+
 }
 
 window.addEventListener("resize",resizeHero);
 
 resizeHero();
+animateHero();
 
-requestAnimationFrame(animateHero);
+
+/* INITIAL PAGE */
+
+showPage(1);
 
 </script>
 
