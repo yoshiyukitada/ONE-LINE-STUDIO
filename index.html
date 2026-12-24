@@ -9,7 +9,10 @@
 
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+
+html{
+  scroll-behavior:smooth;
+}
 
 body{
   margin:0;
@@ -55,10 +58,14 @@ header{
   inset:0;
   width:100%;
   height:100%;
-  opacity:.45;
+  opacity:.35;
+  pointer-events:none;
 }
 
-.hero-content{position:relative;z-index:1}
+.hero-content{
+  position:relative;
+  z-index:1;
+}
 
 .hero h1{
   font-size:clamp(38px,8vw,100px);
@@ -75,7 +82,9 @@ header{
   line-height:2;
 }
 
-.section{padding:65px 5%}
+.section{
+  padding:65px 5%;
+}
 
 .section-heading{
   display:flex;
@@ -116,6 +125,34 @@ header{
   background:#111;
   overflow:hidden;
   position:relative;
+  isolation:isolate;
+}
+
+.thumb::before,
+.thumb::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:1;
+}
+
+.thumb::before{
+  width:45%;
+  height:45%;
+  left:27%;
+  top:27%;
+  border:1px solid rgba(255,255,255,.2);
+  transform:rotate(35deg);
+}
+
+.thumb::after{
+  width:25%;
+  height:25%;
+  left:37%;
+  top:37%;
+  background:rgba(255,255,255,.06);
+  border-radius:50%;
+  filter:blur(8px);
 }
 
 .thumb iframe{
@@ -129,6 +166,18 @@ header{
   transform-origin:top left;
   pointer-events:none;
   background:#080808;
+}
+
+.work:nth-child(3n+1) .thumb{
+  background:linear-gradient(135deg,#101010,#252525,#090909);
+}
+
+.work:nth-child(3n+2) .thumb{
+  background:linear-gradient(135deg,#171717,#101820,#090909);
+}
+
+.work:nth-child(3n) .thumb{
+  background:linear-gradient(135deg,#171313,#262020,#090909);
 }
 
 .work-info{
@@ -254,6 +303,10 @@ footer{
   .about p{font-size:12px}
   footer{font-size:8px}
 }
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 
@@ -296,6 +349,7 @@ footer{
   <p><strong>YOSHIYUKI TADA — JAPAN</strong></p>
 
   <div class="about-links">
+
     <a href="https://www.instagram.com/tada_yoshiyuki/" target="_blank">
       INSTAGRAM — CONTEMPORARY ART
     </a>
@@ -307,6 +361,7 @@ footer{
     <a href="https://github.com/yoshiyukitada" target="_blank">
       GITHUB
     </a>
+
   </div>
 
 </section>
@@ -323,6 +378,8 @@ footer{
 </div>
 
 <script>
+
+/* WORKS */
 
 const works = [
 
@@ -400,6 +457,9 @@ url:"https://yoshiyukitada.github.io/LIQUID-FLOW/"
 
 ];
 
+
+/* GALLERY */
+
 const gallery=document.getElementById("gallery");
 
 works.forEach((work,index)=>{
@@ -412,14 +472,9 @@ works.forEach((work,index)=>{
   const thumb=document.createElement("div");
   thumb.className="thumb";
 
-  const frame=document.createElement("iframe");
-
-  frame.src=work.url;
-  frame.title=work.name;
-  frame.tabIndex=-1;
-  frame.setAttribute("loading","lazy");
-
-  thumb.appendChild(frame);
+  // URLだけ保持。まだ作品ページは読み込まない
+  thumb.dataset.url=work.url;
+  thumb.dataset.title=work.name;
 
   const info=document.createElement("div");
   info.className="work-info";
@@ -445,6 +500,74 @@ works.forEach((work,index)=>{
 });
 
 
+/* LAZY LOAD THUMBNAILS */
+
+function loadThumbnail(thumb){
+
+  if(thumb.querySelector("iframe")) return;
+
+  const frame=document.createElement("iframe");
+
+  frame.src=thumb.dataset.url;
+  frame.title=thumb.dataset.title;
+  frame.tabIndex=-1;
+  frame.loading="lazy";
+
+  thumb.appendChild(frame);
+
+}
+
+function unloadThumbnail(thumb){
+
+  const frame=thumb.querySelector("iframe");
+
+  if(frame){
+    frame.src="about:blank";
+    frame.remove();
+  }
+
+}
+
+const thumbs=document.querySelectorAll(".thumb");
+
+if("IntersectionObserver" in window){
+
+  const thumbObserver=new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+      const thumb=entry.target;
+
+      if(entry.isIntersecting){
+        loadThumbnail(thumb);
+      }else{
+        unloadThumbnail(thumb);
+      }
+
+    });
+
+  },{
+    rootMargin:"150px 0px",
+    threshold:0
+  });
+
+  thumbs.forEach(thumb=>{
+    thumbObserver.observe(thumb);
+  });
+
+}else{
+
+  // 古いブラウザ用
+  // iframeを一斉に読み込まない
+  thumbs.forEach((thumb,index)=>{
+    if(index<2) loadThumbnail(thumb);
+  });
+
+}
+
+
+/* VIEWER */
+
 const viewer=document.getElementById("viewer");
 const viewerFrame=document.getElementById("viewerFrame");
 const viewerTitle=document.getElementById("viewerTitle");
@@ -453,6 +576,7 @@ function openViewer(work){
 
   viewerFrame.src=work.url;
   viewerTitle.textContent=work.name;
+
   viewer.classList.add("active");
   document.body.style.overflow="hidden";
 
@@ -461,7 +585,9 @@ function openViewer(work){
 function closeViewer(){
 
   viewer.classList.remove("active");
+
   viewerFrame.src="about:blank";
+
   document.body.style.overflow="";
 
 }
@@ -474,12 +600,15 @@ document.addEventListener("keydown",(e)=>{
 });
 
 
+/* LIGHTWEIGHT HERO ANIMATION */
+
 const canvas=document.getElementById("heroCanvas");
 const ctx=canvas.getContext("2d");
 
 let particles=[];
 let heroWidth=0;
 let heroHeight=0;
+let lastFrame=0;
 
 function resizeHero(){
 
@@ -488,29 +617,40 @@ function resizeHero(){
   heroWidth=rect.width;
   heroHeight=rect.height;
 
-  canvas.width=heroWidth*devicePixelRatio;
-  canvas.height=heroHeight*devicePixelRatio;
+  const dpr=Math.min(window.devicePixelRatio||1,1.5);
 
-  ctx.setTransform(
-    devicePixelRatio,0,0,devicePixelRatio,0,0
-  );
+  canvas.width=heroWidth*dpr;
+  canvas.height=heroHeight*dpr;
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
 
   particles=[];
 
-  for(let i=0;i<45;i++){
+  // 45個から16個に削減
+  for(let i=0;i<16;i++){
 
     particles.push({
       x:Math.random()*heroWidth,
       y:Math.random()*heroHeight,
-      speed:0.15+Math.random()*0.4,
-      size:1+Math.random()*2
+      speed:0.15+Math.random()*0.3,
+      size:1+Math.random()*1.5
     });
 
   }
 
 }
 
-function animateHero(){
+function animateHero(timestamp){
+
+  requestAnimationFrame(animateHero);
+
+  // 約25fpsに制限
+  if(timestamp-lastFrame<40) return;
+
+  lastFrame=timestamp;
+
+  // 非表示タブでは描画しない
+  if(document.hidden) return;
 
   ctx.clearRect(0,0,heroWidth,heroHeight);
 
@@ -528,14 +668,13 @@ function animateHero(){
 
   });
 
-  requestAnimationFrame(animateHero);
-
 }
 
 window.addEventListener("resize",resizeHero);
 
 resizeHero();
-animateHero();
+
+requestAnimationFrame(animateHero);
 
 </script>
 
