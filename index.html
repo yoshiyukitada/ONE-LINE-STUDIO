@@ -9,243 +9,112 @@
 
 <style>
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
- margin:0;
- background:#080808;
- color:#f2f2f2;
- font-family:Arial,Helvetica,sans-serif;
+  margin:0;background:#080808;color:#f2f2f2;
+  font-family:Arial,Helvetica,sans-serif;
 }
-
 header{
- height:75px;
- padding:0 5%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #292929;
+  height:75px;padding:0 5%;display:flex;
+  align-items:center;justify-content:space-between;
+  border-bottom:1px solid #292929;
 }
-
-.logo{
- font-size:15px;
- font-weight:bold;
- letter-spacing:2px;
-}
-
+.logo{font-size:15px;font-weight:bold;letter-spacing:2px}
 nav{display:flex;gap:25px}
-
 nav a{
- color:#888;
- text-decoration:none;
- font-size:10px;
- letter-spacing:2px;
+  color:#888;text-decoration:none;font-size:10px;
+  letter-spacing:2px;
 }
-
 nav a:hover{color:white}
-
 .hero{
- min-height:55vh;
- padding:70px 6%;
- display:flex;
- align-items:center;
- position:relative;
- overflow:hidden;
+  min-height:55vh;padding:70px 6%;display:flex;
+  align-items:center;position:relative;overflow:hidden;
 }
-
 #heroCanvas{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
+  position:absolute;inset:0;width:100%;height:100%;
 }
-
-.heroText{
- position:relative;
- z-index:1;
- pointer-events:none;
-}
-
+.heroText{position:relative;z-index:1;pointer-events:none}
 h1{
- font-size:clamp(55px,11vw,145px);
- line-height:.83;
- letter-spacing:-.085em;
- margin:0;
+  font-size:clamp(55px,11vw,145px);line-height:.83;
+  letter-spacing:-.085em;margin:0;
 }
-
 .subtitle{
- margin-top:35px;
- font-size:11px;
- letter-spacing:3px;
- color:#aaa;
+  margin-top:35px;font-size:11px;
+  letter-spacing:3px;color:#aaa;
 }
-
 .info{
- padding:22px 6%;
- border-top:1px solid #292929;
- color:#777;
- font-size:10px;
- letter-spacing:2px;
+  padding:22px 6%;border-top:1px solid #292929;
+  color:#777;font-size:10px;letter-spacing:2px;
 }
-
 .section{padding:65px 6%}
-
 .sectionTitle{
- font-size:11px;
- letter-spacing:3px;
- color:#aaa;
- margin-bottom:35px;
+  font-size:11px;letter-spacing:3px;
+  color:#aaa;margin-bottom:35px;
 }
-
 .grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:38px 18px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:38px 18px;
 }
-
-.work{
- min-width:0;
- cursor:pointer;
-}
-
+.work{min-width:0;cursor:pointer}
 .preview{
- width:100%;
- aspect-ratio:16/9;
- position:relative;
- overflow:hidden;
- background:#111;
- border:1px solid #292929;
+  width:100%;aspect-ratio:16/9;position:relative;
+  overflow:hidden;background:#111;border:1px solid #292929;
 }
-
 .preview iframe{
- position:absolute;
- top:0;
- left:0;
- width:400%;
- height:400%;
- border:0;
- transform:scale(.25);
- transform-origin:top left;
- pointer-events:none;
- background:#080808;
+  position:absolute;top:0;left:0;width:400%;height:400%;
+  border:0;transform:scale(.25);transform-origin:top left;
+  pointer-events:none;background:#080808;
 }
-
 .preview::after{
- content:"";
- position:absolute;
- inset:0;
- background:transparent;
- transition:background .3s;
+  content:"";position:absolute;inset:0;
+  background:transparent;transition:background .3s;
 }
-
-.work:hover .preview::after{
- background:rgba(255,255,255,.06);
-}
-
+.work:hover .preview::after{background:rgba(255,255,255,.06)}
 .workInfo{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- padding-top:14px;
- font-size:11px;
- letter-spacing:1.3px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;padding-top:14px;
+  font-size:11px;letter-spacing:1.3px;
 }
-
-.workInfo small{
- color:#777;
- font-size:9px;
- white-space:nowrap;
-}
-
-.work:hover .workInfo{
- color:#aaa;
-}
-
-.about{
- padding:70px 6%;
- border-top:1px solid #292929;
-}
-
-.about h2{
- font-size:11px;
- letter-spacing:3px;
- font-weight:normal;
-}
-
+.workInfo small{color:#777;font-size:9px;white-space:nowrap}
+.work:hover .workInfo{color:#aaa}
+.about{padding:70px 6%;border-top:1px solid #292929}
+.about h2{font-size:11px;letter-spacing:3px;font-weight:normal}
 .about p{
- max-width:500px;
- color:#999;
- font-size:13px;
- line-height:2.2;
+  max-width:500px;color:#999;font-size:13px;line-height:2.2;
 }
-
 footer{
- padding:30px 6%;
- border-top:1px solid #292929;
- color:#666;
- font-size:10px;
- letter-spacing:2px;
+  padding:30px 6%;border-top:1px solid #292929;
+  color:#666;font-size:10px;letter-spacing:2px;
 }
-
-/* FULL SCREEN */
-
 #viewer{
- display:none;
- position:fixed;
- inset:0;
- background:#050505;
- z-index:100;
+  display:none;position:fixed;inset:0;
+  background:#050505;z-index:100;
 }
-
 #viewer.show{display:block}
-
 #frame{
- width:100%;
- height:100%;
- border:0;
- display:block;
- background:#080808;
+  width:100%;height:100%;border:0;display:block;
+  background:#080808;
 }
-
 #close{
- position:absolute;
- top:15px;
- right:18px;
- z-index:102;
- width:44px;
- height:44px;
- border:1px solid #666;
- border-radius:50%;
- background:rgba(0,0,0,.75);
- color:white;
- font-size:27px;
- cursor:pointer;
+  position:absolute;top:15px;right:18px;z-index:102;
+  width:44px;height:44px;border:1px solid #666;
+  border-radius:50%;background:rgba(0,0,0,.75);
+  color:white;font-size:27px;cursor:pointer;
 }
-
 #external{
- position:absolute;
- bottom:18px;
- right:20px;
- z-index:102;
- color:#ddd;
- background:rgba(0,0,0,.75);
- padding:12px 15px;
- text-decoration:none;
- font-size:10px;
- letter-spacing:1px;
- border:1px solid #555;
+  position:absolute;bottom:18px;right:20px;z-index:102;
+  color:#ddd;background:rgba(0,0,0,.75);
+  padding:12px 15px;text-decoration:none;
+  font-size:10px;letter-spacing:1px;border:1px solid #555;
 }
-
 @media(max-width:600px){
- header{height:65px;padding:0 5%}
- nav{gap:13px}
- nav a{font-size:9px}
- .hero{min-height:45vh}
- .grid{grid-template-columns:1fr;gap:30px}
- .section{padding:45px 5%}
- .workInfo{font-size:10px}
+  header{height:65px;padding:0 5%}
+  nav{gap:13px}
+  nav a{font-size:9px}
+  .hero{min-height:45vh}
+  .grid{grid-template-columns:1fr;gap:30px}
+  .section{padding:45px 5%}
+  .workInfo{font-size:10px}
 }
 </style>
 </head>
@@ -253,262 +122,216 @@ footer{
 <body>
 
 <header>
- <div class="logo">ONE LINE STUDIO</div>
- <nav>
-  <a href="#works">WORKS</a>
-  <a href="#about">ABOUT</a>
- </nav>
+  <div class="logo">ONE LINE STUDIO</div>
+  <nav>
+    <a href="#works">WORKS</a>
+    <a href="#about">ABOUT</a>
+  </nav>
 </header>
 
 <section class="hero">
- <canvas id="heroCanvas"></canvas>
- <div class="heroText">
-  <h1>GENERATIVE<br>ART.</h1>
-  <div class="subtitle">
-   MOVING IMAGES / VISUAL EXPERIMENTS
+  <canvas id="heroCanvas"></canvas>
+  <div class="heroText">
+    <h1>GENERATIVE<br>ART.</h1>
+    <div class="subtitle">MOVING IMAGES / VISUAL EXPERIMENTS</div>
   </div>
- </div>
 </section>
 
-<div class="info">
- YOSHIYUKI TADA — JAPAN / 2026
-</div>
+<div class="info">YOSHIYUKI TADA — JAPAN / 2026</div>
 
 <section class="section" id="works">
-
- <div class="sectionTitle">
-  SELECTED WORKS — 01 / 10
- </div>
-
- <div class="grid" id="gallery"></div>
-
+  <div class="sectionTitle" id="workCount">
+    SELECTED WORKS — 01 / 11
+  </div>
+  <div class="grid" id="gallery"></div>
 </section>
 
 <section class="about" id="about">
- <h2>ABOUT</h2>
- <p>
- Generative Art / Moving Images /
- Visual Experiments.
- <br><br>
- Exploring the relationship between
- lines, movement, rhythm and algorithms.
- <br><br>
- YOSHIYUKI TADA — JAPAN
- </p>
+  <h2>ABOUT</h2>
+  <p>
+    Generative Art / Moving Images / Visual Experiments.
+    <br><br>
+    Exploring the relationship between lines, movement,
+    rhythm and algorithms.
+    <br><br>
+    YOSHIYUKI TADA — JAPAN
+  </p>
 </section>
 
-<footer>
- ONE LINE STUDIO © YOSHIYUKI TADA
-</footer>
+<footer>ONE LINE STUDIO © YOSHIYUKI TADA</footer>
 
 <div id="viewer">
- <button id="close" aria-label="Close">×</button>
- <iframe id="frame"
-  allow="autoplay; fullscreen; gamepad"
-  allowfullscreen>
- </iframe>
- <a id="external"
-  target="_blank"
-  rel="noopener">
-  OPEN ORIGINAL ↗
- </a>
+  <button id="close" aria-label="Close">×</button>
+  <iframe id="frame"
+    allow="autoplay; fullscreen; gamepad; microphone"
+    allowfullscreen>
+  </iframe>
+  <a id="external" target="_blank" rel="noopener">
+    OPEN ORIGINAL ↗
+  </a>
 </div>
 
 <script>
-
-/* =================================
-   WORKS — ORIGINAL URLS
-================================= */
+/* WORKS */
 
 const works=[
- {
-  name:"PIXEL PAUSE",
-  url:"https://yoshiyukitada.github.io/PIXEL-PAUSE/"
- },
- {
-  name:"SQUARES IN MOTION",
-  url:"https://yoshiyukitada.github.io/squares-in-motion/"
- },
- {
-  name:"AIR / MOTION",
-  url:"https://yoshiyukitada.github.io/air-motion/"
- },
- {
-  name:"RED QUADRANT — 08",
-  url:"https://yoshiyukitada.github.io/red-quadrant-08/"
- },
- {
-  name:"WIND / ROTATION",
-  url:"https://yoshiyukitada.github.io/WIND-ROTATION/"
- },
- {
-  name:"COLOR FIELDS",
-  url:"https://yoshiyukitada.github.io/color-fields/"
- },
- {
-  name:"MONDRIAN COLOR STUDY",
-  url:"https://yoshiyukitada.github.io/mondrian-color-study/"
- },
- {
-  name:"ANOMALY",
-  url:"https://yoshiyukitada.github.io/ANOMALY/"
- },
- {
-  name:"ORDER",
-  url:"https://yoshiyukitada.github.io/ORDER/"
- },
- {
-  name:"MOVING EYES",
-  url:"https://yoshiyukitada.github.io/moving-eyes/"
- }
+  {
+    name:"PIXEL PAUSE",
+    url:"https://yoshiyukitada.github.io/PIXEL-PAUSE/"
+  },
+  {
+    name:"SQUARES IN MOTION",
+    url:"https://yoshiyukitada.github.io/squares-in-motion/"
+  },
+  {
+    name:"AIR / MOTION",
+    url:"https://yoshiyukitada.github.io/air-motion/"
+  },
+  {
+    name:"RED QUADRANT — 08",
+    url:"https://yoshiyukitada.github.io/red-quadrant-08/"
+  },
+  {
+    name:"WIND / ROTATION",
+    url:"https://yoshiyukitada.github.io/WIND-ROTATION/"
+  },
+  {
+    name:"COLOR FIELDS",
+    url:"https://yoshiyukitada.github.io/color-fields/"
+  },
+  {
+    name:"MONDRIAN COLOR STUDY",
+    url:"https://yoshiyukitada.github.io/mondrian-color-study/"
+  },
+  {
+    name:"ANOMALY",
+    url:"https://yoshiyukitada.github.io/ANOMALY/"
+  },
+  {
+    name:"ORDER",
+    url:"https://yoshiyukitada.github.io/ORDER/"
+  },
+  {
+    name:"MOVING EYES",
+    url:"https://yoshiyukitada.github.io/moving-eyes/"
+  },
+  {
+    name:"CHROMA FLOW 006",
+    url:"https://yoshiyukitada.github.io/CHROMA-FLOW-006/"
+  }
 ];
 
-
-/* =================================
-   GALLERY
-================================= */
+/* GALLERY */
 
 const gallery=document.getElementById("gallery");
 
+document.getElementById("workCount").textContent=
+  "SELECTED WORKS — 01 / "+String(works.length).padStart(2,"0");
+
 works.forEach((work,i)=>{
+  const card=document.createElement("div");
+  card.className="work";
 
- const card=document.createElement("div");
- card.className="work";
+  const preview=document.createElement("div");
+  preview.className="preview";
 
- const preview=document.createElement("div");
- preview.className="preview";
+  const iframe=document.createElement("iframe");
+  iframe.src=work.url;
+  iframe.title=work.name;
+  iframe.loading="lazy";
+  iframe.setAttribute("tabindex","-1");
+  iframe.setAttribute("allow","microphone; autoplay; fullscreen");
 
- const iframe=document.createElement("iframe");
- iframe.src=work.url;
- iframe.title=work.name;
- iframe.loading="lazy";
- iframe.setAttribute("tabindex","-1");
+  preview.appendChild(iframe);
 
- preview.appendChild(iframe);
+  const info=document.createElement("div");
+  info.className="workInfo";
 
- const info=document.createElement("div");
- info.className="workInfo";
+  const name=document.createElement("span");
+  name.textContent=String(i+1).padStart(2,"0")+" — "+work.name;
 
- const name=document.createElement("span");
- name.textContent=
- String(i+1).padStart(2,"0")+" — "+work.name;
+  const view=document.createElement("small");
+  view.textContent="↗ VIEW";
 
- const view=document.createElement("small");
- view.textContent="↗ VIEW";
+  info.appendChild(name);
+  info.appendChild(view);
+  card.appendChild(preview);
+  card.appendChild(info);
 
- info.appendChild(name);
- info.appendChild(view);
-
- card.appendChild(preview);
- card.appendChild(info);
-
- card.addEventListener("click",()=>{
-  openWork(i);
- });
-
- gallery.appendChild(card);
-
+  card.addEventListener("click",()=>openWork(i));
+  gallery.appendChild(card);
 });
 
-
-/* =================================
-   FULL SCREEN VIEWER
-================================= */
+/* FULL SCREEN VIEWER */
 
 const viewer=document.getElementById("viewer");
 const frame=document.getElementById("frame");
 const external=document.getElementById("external");
 
 function openWork(i){
-
- const work=works[i];
-
- frame.src=work.url;
- external.href=work.url;
-
- viewer.classList.add("show");
- document.body.style.overflow="hidden";
-
+  const work=works[i];
+  frame.src=work.url;
+  external.href=work.url;
+  viewer.classList.add("show");
+  document.body.style.overflow="hidden";
 }
 
 function closeWork(){
-
- viewer.classList.remove("show");
-
- frame.src="about:blank";
-
- document.body.style.overflow="";
-
+  viewer.classList.remove("show");
+  frame.src="about:blank";
+  document.body.style.overflow="";
 }
 
 document.getElementById("close")
- .addEventListener("click",closeWork);
+  .addEventListener("click",closeWork);
 
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeWork();
+  if(e.key==="Escape")closeWork();
 });
 
-
-/* =================================
-   HERO GENERATIVE ART
-================================= */
+/* HERO GENERATIVE ART */
 
 const canvas=document.getElementById("heroCanvas");
 const ctx=canvas.getContext("2d");
-
 let t=0;
 
 function resize(){
-
- const d=Math.min(window.devicePixelRatio||1,2);
-
- canvas.width=canvas.clientWidth*d;
- canvas.height=canvas.clientHeight*d;
-
+  const d=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=canvas.clientWidth*d;
+  canvas.height=canvas.clientHeight*d;
 }
 
 window.addEventListener("resize",resize);
 resize();
 
 function animate(){
+  const w=canvas.width;
+  const h=canvas.height;
+  ctx.clearRect(0,0,w,h);
 
- const w=canvas.width;
- const h=canvas.height;
+  for(let i=0;i<35;i++){
+    ctx.beginPath();
 
- ctx.clearRect(0,0,w,h);
+    for(let x=0;x<=w;x+=5){
+      const y=
+        h*.5+
+        Math.sin(x*.006+t+i*.13)*h*.15+
+        Math.sin(x*.002-t*.4+i*.2)*h*.12;
 
- for(let i=0;i<35;i++){
+      if(x===0)ctx.moveTo(x,y);
+      else ctx.lineTo(x,y);
+    }
 
-  ctx.beginPath();
-
-  for(let x=0;x<=w;x+=5){
-
-   const y=
-    h*.5+
-    Math.sin(x*.006+t+i*.13)*h*.15+
-    Math.sin(x*.002-t*.4+i*.2)*h*.12;
-
-   if(x===0)ctx.moveTo(x,y);
-   else ctx.lineTo(x,y);
-
+    ctx.strokeStyle=`rgba(255,255,255,${.08+i*.006})`;
+    ctx.lineWidth=1;
+    ctx.stroke();
   }
 
-  ctx.strokeStyle=
-   `rgba(255,255,255,${.08+i*.006})`;
-
-  ctx.lineWidth=1;
-  ctx.stroke();
-
- }
-
- t+=.008;
-
- requestAnimationFrame(animate);
-
+  t+=.008;
+  requestAnimationFrame(animate);
 }
 
 animate();
-
 </script>
 
 </body>
