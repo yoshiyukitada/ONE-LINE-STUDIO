@@ -9,7 +9,6 @@
 
 <style>
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -17,7 +16,6 @@ body{
   background:#080808;
   color:#f2f2f2;
   font-family:Arial,Helvetica,sans-serif;
-  -webkit-font-smoothing:antialiased;
 }
 
 a{color:inherit;text-decoration:none}
@@ -60,10 +58,7 @@ header{
   opacity:.45;
 }
 
-.hero-content{
-  position:relative;
-  z-index:1;
-}
+.hero-content{position:relative;z-index:1}
 
 .hero h1{
   font-size:clamp(38px,8vw,100px);
@@ -80,9 +75,7 @@ header{
   line-height:2;
 }
 
-.section{
-  padding:65px 5%;
-}
+.section{padding:65px 5%}
 
 .section-heading{
   display:flex;
@@ -194,13 +187,8 @@ header{
   letter-spacing:1px;
 }
 
-.about-links a{
-  color:#aaa;
-}
-
-.about-links a:hover{
-  color:#fff;
-}
+.about-links a{color:#aaa}
+.about-links a:hover{color:#fff}
 
 footer{
   padding:30px 5%;
@@ -212,8 +200,6 @@ footer{
   color:#777;
 }
 
-/* FULLSCREEN VIEWER */
-
 .viewer{
   display:none;
   position:fixed;
@@ -222,9 +208,7 @@ footer{
   background:#000;
 }
 
-.viewer.active{
-  display:block;
-}
+.viewer.active{display:block}
 
 .viewer iframe{
   width:100%;
@@ -303,39 +287,26 @@ footer{
 
   <h2>ABOUT</h2>
 
-  <p>
-    Contemporary Art / Generative Art / Moving Images / Visual Experiments.
-  </p>
+  <p>Contemporary Art / Generative Art / Moving Images / Visual Experiments.</p>
 
-  <p>
-    Exploring the relationship between lines, movement, rhythm, space and algorithms.
-  </p>
+  <p>Exploring the relationship between lines, movement, rhythm, space and algorithms.</p>
 
-  <p>
-    Working across contemporary art, drawing and digital expression.
-  </p>
+  <p>Working across contemporary art, drawing and digital expression.</p>
 
-  <p>
-    <strong>YOSHIYUKI TADA — JAPAN</strong>
-  </p>
+  <p><strong>YOSHIYUKI TADA — JAPAN</strong></p>
 
   <div class="about-links">
-
-    <a href="https://www.instagram.com/tada_yoshiyuki/"
-       target="_blank">
+    <a href="https://www.instagram.com/tada_yoshiyuki/" target="_blank">
       INSTAGRAM — CONTEMPORARY ART
     </a>
 
-    <a href="https://www.instagram.com/"
-       target="_blank">
+    <a href="https://www.instagram.com/" target="_blank">
       INSTAGRAM — GENERATIVE ART / MOVING IMAGES
     </a>
 
-    <a href="https://github.com/yoshiyukitada"
-       target="_blank">
+    <a href="https://github.com/yoshiyukitada" target="_blank">
       GITHUB
     </a>
-
   </div>
 
 </section>
@@ -345,138 +316,132 @@ footer{
   <span>© YOSHIYUKI TADA</span>
 </footer>
 
-<!-- FULLSCREEN VIEWER -->
-
 <div class="viewer" id="viewer">
-
-  <button class="close-viewer"
-          id="closeViewer">×</button>
-
+  <button class="close-viewer" id="closeViewer">×</button>
   <iframe id="viewerFrame"></iframe>
-
   <div class="viewer-title" id="viewerTitle"></div>
-
 </div>
 
 <script>
 
-/* WORK DATA */
-
 const works = [
 
-  {
-    name:"PIXEL PAUSE",
-    category:"GENERATIVE ART",
-    url:"https://yoshiyukitada.github.io/PIXEL-PAUSE/"
-  },
+{
+name:"PIXEL PAUSE",
+category:"GENERATIVE ART",
+url:"https://yoshiyukitada.github.io/PIXEL-PAUSE/"
+},
 
-  {
-    name:"SQUARES IN MOTION",
-    category:"GENERATIVE ART",
-    url:"https://yoshiyukitada.github.io/squares-in-motion/"
-  },
+{
+name:"SQUARES IN MOTION",
+category:"GENERATIVE ART",
+url:"https://yoshiyukitada.github.io/squares-in-motion/"
+},
 
-  {
-    name:"AIR / MOTION",
-    category:"MOVING IMAGES",
-    url:"https://yoshiyukitada.github.io/air-motion/"
-  },
+{
+name:"AIR / MOTION",
+category:"MOVING IMAGES",
+url:"https://yoshiyukitada.github.io/air-motion/"
+},
 
-  {
-    name:"RED QUADRANT — 08",
-    category:"VISUAL EXPERIMENT",
-    url:"https://yoshiyukitada.github.io/red-quadrant-08/"
-  },
+{
+name:"RED QUADRANT — 08",
+category:"VISUAL EXPERIMENT",
+url:"https://yoshiyukitada.github.io/red-quadrant-08/"
+},
 
-  {
-    name:"WIND / ROTATION",
-    category:"GENERATIVE ART",
-    url:"https://yoshiyukitada.github.io/WIND-ROTATION/"
-  },
+{
+name:"WIND / ROTATION",
+category:"GENERATIVE ART",
+url:"https://yoshiyukitada.github.io/WIND-ROTATION/"
+},
 
-  {
-    name:"COLOR FIELDS",
-    category:"GENERATIVE ART",
-    url:"https://yoshiyukitada.github.io/color-fields/"
-  },
+{
+name:"COLOR FIELDS",
+category:"GENERATIVE ART",
+url:"https://yoshiyukitada.github.io/color-fields/"
+},
 
-  {
-    name:"MONDRIAN COLOR STUDY",
-    category:"VISUAL EXPERIMENT",
-    url:"https://yoshiyukitada.github.io/mondrian-color-study/"
-  },
+{
+name:"MONDRIAN COLOR STUDY",
+category:"VISUAL EXPERIMENT",
+url:"https://yoshiyukitada.github.io/mondrian-color-study/"
+},
 
-  {
-    name:"ANOMALY",
-    category:"GENERATIVE ART",
-    url:"https://yoshiyukitada.github.io/ANOMALY/"
-  },
+{
+name:"ANOMALY",
+category:"GENERATIVE ART",
+url:"https://yoshiyukitada.github.io/ANOMALY/"
+},
 
-  {
-    name:"ORDER",
-    category:"VISUAL EXPERIMENT",
-    url:"https://yoshiyukitada.github.io/ORDER/"
-  },
+{
+name:"ORDER",
+category:"VISUAL EXPERIMENT",
+url:"https://yoshiyukitada.github.io/ORDER/"
+},
 
-  {
-    name:"MOVING EYES",
-    category:"MOVING IMAGES",
-    url:"https://yoshiyukitada.github.io/moving-eyes/"
-  },
+{
+name:"MOVING EYES",
+category:"MOVING IMAGES",
+url:"https://yoshiyukitada.github.io/moving-eyes/"
+},
 
-  {
-    name:"NEON FLOW",
-    category:"GENERATIVE ART",
-    url:"https://yoshiyukitada.github.io/NEON-FLOW/"
-  },
+{
+name:"NEON FLOW",
+category:"GENERATIVE ART",
+url:"https://yoshiyukitada.github.io/NEON-FLOW/"
+},
 
-  {
-    name:"LIQUID FLOW",
-    category:"GENERATIVE ART",
-    url:"https://yoshiyukitada.github.io/LIQUID-FLOW/"
-  },
+{
+name:"LIQUID FLOW",
+category:"GENERATIVE ART",
+url:"https://yoshiyukitada.github.io/LIQUID-FLOW/"
+},
 
-  {
-    name:"CONCRETE PULSE 003",
-    category:"GENERATIVE ART / SOUND VISUAL",
-    url:"https://yoshiyukitada.github.io/CONCRETE-PULSE-003/"
-  }
+{
+name:"CONCRETE PULSE 003",
+category:"GENERATIVE ART / SOUND VISUAL",
+url:"https://yoshiyukitada.github.io/CONCRETE-PULSE-003/",
+alwaysOn:true
+}
 
 ];
 
-
-/* CREATE GALLERY */
-
-const gallery = document.getElementById("gallery");
+const gallery=document.getElementById("gallery");
 
 works.forEach((work,index)=>{
 
-  const number = String(index+1).padStart(2,"0");
+  const number=String(index+1).padStart(2,"0");
 
-  const card = document.createElement("div");
+  const card=document.createElement("div");
+  card.className="work";
 
-  card.className = "work";
+  const thumb=document.createElement("div");
+  thumb.className="thumb";
 
-  card.innerHTML = `
-    <div class="thumb">
-      <iframe
-        src="${work.url}"
-        title="${work.name}"
-        loading="lazy"
-        tabindex="-1">
-      </iframe>
+  const frame=document.createElement("iframe");
+
+  frame.src=work.url;
+  frame.title=work.name;
+  frame.tabIndex=-1;
+  frame.setAttribute("loading",work.alwaysOn?"eager":"lazy");
+
+  thumb.appendChild(frame);
+
+  const info=document.createElement("div");
+  info.className="work-info";
+
+  info.innerHTML=`
+    <div class="work-title">
+      ${number} — ${work.name}
     </div>
-
-    <div class="work-info">
-      <div class="work-title">
-        ${number} — ${work.name}
-      </div>
-
-      <div class="work-category">
-        ${work.category}
-      </div>
+    <div class="work-category">
+      ${work.category}
     </div>
   `;
+
+  card.appendChild(thumb);
+  card.appendChild(info);
 
   card.addEventListener("click",()=>{
     openViewer(work);
@@ -487,69 +452,57 @@ works.forEach((work,index)=>{
 });
 
 
-/* FULLSCREEN VIEWER */
-
-const viewer = document.getElementById("viewer");
-const viewerFrame = document.getElementById("viewerFrame");
-const viewerTitle = document.getElementById("viewerTitle");
+const viewer=document.getElementById("viewer");
+const viewerFrame=document.getElementById("viewerFrame");
+const viewerTitle=document.getElementById("viewerTitle");
 
 function openViewer(work){
 
-  viewerFrame.src = work.url;
-  viewerTitle.textContent = work.name;
-
+  viewerFrame.src=work.url;
+  viewerTitle.textContent=work.name;
   viewer.classList.add("active");
-
-  document.body.style.overflow = "hidden";
+  document.body.style.overflow="hidden";
 
 }
 
 function closeViewer(){
 
   viewer.classList.remove("active");
-
-  viewerFrame.src = "about:blank";
-
-  document.body.style.overflow = "";
+  viewerFrame.src="about:blank";
+  document.body.style.overflow="";
 
 }
 
 document.getElementById("closeViewer")
-  .addEventListener("click",closeViewer);
+.addEventListener("click",closeViewer);
 
 document.addEventListener("keydown",(e)=>{
-
-  if(e.key==="Escape"){
-    closeViewer();
-  }
-
+  if(e.key==="Escape") closeViewer();
 });
 
 
-/* HERO GENERATIVE ANIMATION */
+const canvas=document.getElementById("heroCanvas");
+const ctx=canvas.getContext("2d");
 
-const canvas = document.getElementById("heroCanvas");
-const ctx = canvas.getContext("2d");
-
-let particles = [];
-let heroWidth = 0;
-let heroHeight = 0;
+let particles=[];
+let heroWidth=0;
+let heroHeight=0;
 
 function resizeHero(){
 
-  const rect = canvas.getBoundingClientRect();
+  const rect=canvas.getBoundingClientRect();
 
-  heroWidth = rect.width;
-  heroHeight = rect.height;
+  heroWidth=rect.width;
+  heroHeight=rect.height;
 
-  canvas.width = heroWidth * devicePixelRatio;
-  canvas.height = heroHeight * devicePixelRatio;
+  canvas.width=heroWidth*devicePixelRatio;
+  canvas.height=heroHeight*devicePixelRatio;
 
   ctx.setTransform(
     devicePixelRatio,0,0,devicePixelRatio,0,0
   );
 
-  particles = [];
+  particles=[];
 
   for(let i=0;i<45;i++){
 
@@ -570,7 +523,7 @@ function animateHero(){
 
   particles.forEach(p=>{
 
-    p.x += p.speed;
+    p.x+=p.speed;
 
     if(p.x>heroWidth){
       p.x=0;
@@ -578,13 +531,7 @@ function animateHero(){
     }
 
     ctx.fillStyle="rgba(255,255,255,0.35)";
-
-    ctx.fillRect(
-      p.x,
-      p.y,
-      p.size,
-      p.size
-    );
+    ctx.fillRect(p.x,p.y,p.size,p.size);
 
   });
 
