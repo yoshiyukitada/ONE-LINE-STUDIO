@@ -9,121 +9,266 @@
 
 <style>
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
+
 body{
-  margin:0;background:#080808;color:#f2f2f2;
+  margin:0;
+  background:#080808;
+  color:#f2f2f2;
   font-family:Arial,Helvetica,sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
+
+a{color:inherit;text-decoration:none}
+
 header{
-  height:75px;padding:0 5%;display:flex;
-  align-items:center;justify-content:space-between;
-  border-bottom:1px solid #292929;
+  padding:28px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #242424;
 }
-.logo{font-size:15px;font-weight:bold;letter-spacing:2px}
-nav{display:flex;gap:25px}
-nav a{
-  color:#888;text-decoration:none;font-size:10px;
+
+.logo{
+  font-size:15px;
+  letter-spacing:3px;
+  font-weight:600;
+}
+
+.header-right{
+  font-size:10px;
   letter-spacing:2px;
+  color:#888;
 }
-nav a:hover{color:white}
 
 .hero{
-  min-height:55vh;padding:70px 6%;display:flex;
-  align-items:center;position:relative;overflow:hidden;
-}
-#heroCanvas{
-  position:absolute;inset:0;width:100%;height:100%;
-}
-.heroText{position:relative;z-index:1;pointer-events:none}
-h1{
-  font-size:clamp(55px,11vw,145px);line-height:.83;
-  letter-spacing:-.085em;margin:0;
-}
-.subtitle{
-  margin-top:35px;font-size:11px;
-  letter-spacing:3px;color:#aaa;
-}
-.info{
-  padding:22px 6%;border-top:1px solid #292929;
-  color:#777;font-size:10px;letter-spacing:2px;
-}
-.section{padding:65px 6%}
-.sectionTitle{
-  font-size:11px;letter-spacing:3px;
-  color:#aaa;margin-bottom:35px;
-}
-.grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:38px 18px;
-}
-.work{min-width:0;cursor:pointer}
-.preview{
-  width:100%;aspect-ratio:16/9;position:relative;
-  overflow:hidden;background:#111;border:1px solid #292929;
-}
-.preview iframe{
-  position:absolute;top:0;left:0;width:400%;height:400%;
-  border:0;transform:scale(.25);transform-origin:top left;
-  pointer-events:none;background:#080808;
-}
-.preview::after{
-  content:"";position:absolute;inset:0;
-  background:transparent;transition:background .3s;
-}
-.work:hover .preview::after{
-  background:rgba(255,255,255,.06);
-}
-.workInfo{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;padding-top:14px;
-  font-size:11px;letter-spacing:1.3px;
-}
-.workInfo small{color:#777;font-size:9px;white-space:nowrap}
-.work:hover .workInfo{color:#aaa}
-
-.about{padding:70px 6%;border-top:1px solid #292929}
-.about h2{font-size:11px;letter-spacing:3px;font-weight:normal}
-.about p{
-  max-width:500px;color:#999;font-size:13px;line-height:2.2;
-}
-.about a{color:#aaa;text-decoration:none}
-.about a:hover{color:white}
-
-footer{
-  padding:30px 6%;border-top:1px solid #292929;
-  color:#666;font-size:10px;letter-spacing:2px;
+  min-height:340px;
+  padding:100px 5% 85px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
 }
 
-#viewer{
-  display:none;position:fixed;inset:0;
-  background:#050505;z-index:100;
+.hero canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:.45;
 }
-#viewer.show{display:block}
-#frame{
-  width:100%;height:100%;border:0;display:block;
+
+.hero-content{
+  position:relative;
+  z-index:1;
+}
+
+.hero h1{
+  font-size:clamp(38px,8vw,100px);
+  font-weight:400;
+  letter-spacing:-4px;
+  line-height:.95;
+  margin:0 0 28px;
+}
+
+.hero p{
+  font-size:11px;
+  letter-spacing:3px;
+  color:#aaa;
+  line-height:2;
+}
+
+.section{
+  padding:65px 5%;
+}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:35px;
+  padding-bottom:16px;
+  border-bottom:1px solid #333;
+}
+
+.section-heading h2{
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:3px;
+}
+
+.section-heading span{
+  color:#777;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:38px 20px;
+}
+
+.work{
+  display:block;
+  min-width:0;
+  cursor:pointer;
+}
+
+.thumb{
+  width:100%;
+  aspect-ratio:16/10;
+  background:#111;
+  overflow:hidden;
+  position:relative;
+}
+
+.thumb iframe{
+  position:absolute;
+  width:400%;
+  height:400%;
+  left:0;
+  top:0;
+  border:0;
+  transform:scale(.25);
+  transform-origin:top left;
+  pointer-events:none;
   background:#080808;
 }
-#close{
-  position:absolute;top:15px;right:18px;z-index:102;
-  width:44px;height:44px;border:1px solid #666;
-  border-radius:50%;background:rgba(0,0,0,.75);
-  color:white;font-size:27px;cursor:pointer;
+
+.work-info{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding-top:13px;
 }
-#external{
-  position:absolute;bottom:18px;right:20px;z-index:102;
-  color:#ddd;background:rgba(0,0,0,.75);
-  padding:12px 15px;text-decoration:none;
-  font-size:10px;letter-spacing:1px;border:1px solid #555;
+
+.work-title{
+  font-size:12px;
+  letter-spacing:1.5px;
+}
+
+.work-category{
+  font-size:9px;
+  letter-spacing:2px;
+  color:#777;
+}
+
+.work:hover .thumb{
+  outline:1px solid #777;
+}
+
+.about{
+  border-top:1px solid #333;
+  margin-top:50px;
+  padding-top:55px;
+}
+
+.about h2{
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:400;
+  margin-bottom:30px;
+}
+
+.about p{
+  font-size:13px;
+  line-height:2.2;
+  color:#aaa;
+  max-width:600px;
+}
+
+.about strong{
+  color:#fff;
+  font-weight:500;
+}
+
+.about-links{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin-top:30px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.about-links a{
+  color:#aaa;
+}
+
+.about-links a:hover{
+  color:#fff;
+}
+
+footer{
+  padding:30px 5%;
+  border-top:1px solid #333;
+  display:flex;
+  justify-content:space-between;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#777;
+}
+
+/* FULLSCREEN VIEWER */
+
+.viewer{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#000;
+}
+
+.viewer.active{
+  display:block;
+}
+
+.viewer iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  background:#000;
+}
+
+.close-viewer{
+  position:absolute;
+  top:20px;
+  right:22px;
+  z-index:110;
+  border:1px solid #555;
+  background:rgba(0,0,0,.7);
+  color:#fff;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.viewer-title{
+  position:absolute;
+  bottom:20px;
+  left:22px;
+  z-index:110;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#aaa;
+  pointer-events:none;
 }
 
 @media(max-width:600px){
-  header{height:65px;padding:0 5%}
-  nav{gap:13px}
-  nav a{font-size:9px}
-  .hero{min-height:45vh}
-  .grid{grid-template-columns:1fr;gap:30px}
+  header{padding:22px 5%}
+  .hero{min-height:280px;padding:75px 5%}
+  .hero h1{letter-spacing:-2px}
   .section{padding:45px 5%}
-  .workInfo{font-size:10px}
+  .gallery{gap:25px 10px}
+  .work-title{font-size:10px}
+  .work-category{font-size:8px}
+  .about p{font-size:12px}
+  footer{font-size:8px}
 }
 </style>
 </head>
@@ -132,30 +277,30 @@ footer{
 
 <header>
   <div class="logo">ONE LINE STUDIO</div>
-  <nav>
-    <a href="#works">WORKS</a>
-    <a href="#about">ABOUT</a>
-  </nav>
+  <div class="header-right">YOSHIYUKI TADA — JAPAN</div>
 </header>
 
 <section class="hero">
   <canvas id="heroCanvas"></canvas>
-  <div class="heroText">
-    <h1>GENERATIVE<br>ART.</h1>
-    <div class="subtitle">MOVING IMAGES / VISUAL EXPERIMENTS</div>
+  <div class="hero-content">
+    <h1>ONE LINE<br>STUDIO</h1>
+    <p>GENERATIVE ART / MOVING IMAGES / VISUAL EXPERIMENTS</p>
   </div>
 </section>
 
-<div class="info">YOSHIYUKI TADA — JAPAN / 2026</div>
+<section class="section">
 
-<section class="section" id="works">
-  <div class="sectionTitle" id="workCount">
-    SELECTED WORKS — 01 / 12
+  <div class="section-heading">
+    <h2>SELECTED WORKS</h2>
+    <span>01 — 13</span>
   </div>
-  <div class="grid" id="gallery"></div>
+
+  <div class="gallery" id="gallery"></div>
+
 </section>
 
-<section class="about" id="about">
+<section class="section about" id="about">
+
   <h2>ABOUT</h2>
 
   <p>
@@ -174,147 +319,167 @@ footer{
     <strong>YOSHIYUKI TADA — JAPAN</strong>
   </p>
 
-  <h3>INSTAGRAM</h3>
+  <div class="about-links">
 
-  <p>
-    Contemporary Art<br>
-    <a href="https://www.instagram.com/tada_yoshiyuki/" target="_blank">
-      https://www.instagram.com/tada_yoshiyuki/
+    <a href="https://www.instagram.com/tada_yoshiyuki/"
+       target="_blank">
+      INSTAGRAM — CONTEMPORARY ART
     </a>
-  </p>
 
-  <p>
-    Generative Art / Moving Images — ONE LINE STUDIO<br>
-    <a href="https://www.instagram.com/one_line_studio/" target="_blank">
-      https://www.instagram.com/one_line_studio/
+    <a href="https://www.instagram.com/"
+       target="_blank">
+      INSTAGRAM — GENERATIVE ART / MOVING IMAGES
     </a>
-  </p>
+
+    <a href="https://github.com/yoshiyukitada"
+       target="_blank">
+      GITHUB
+    </a>
+
+  </div>
+
 </section>
 
-<footer>ONE LINE STUDIO © YOSHIYUKI TADA</footer>
+<footer>
+  <span>ONE LINE STUDIO</span>
+  <span>© YOSHIYUKI TADA</span>
+</footer>
 
-<div id="viewer">
-  <button id="close" aria-label="Close">×</button>
-  <iframe id="frame"
-    allow="autoplay; fullscreen; gamepad; microphone"
-    allowfullscreen>
-  </iframe>
-  <a id="external" target="_blank" rel="noopener">
-    OPEN ORIGINAL ↗
-  </a>
+<!-- FULLSCREEN VIEWER -->
+
+<div class="viewer" id="viewer">
+
+  <button class="close-viewer"
+          id="closeViewer">×</button>
+
+  <iframe id="viewerFrame"></iframe>
+
+  <div class="viewer-title" id="viewerTitle"></div>
+
 </div>
 
 <script>
 
-/* WORKS */
+/* WORK DATA */
 
-const works=[
+const works = [
 
   {
     name:"PIXEL PAUSE",
+    category:"GENERATIVE ART",
     url:"https://yoshiyukitada.github.io/PIXEL-PAUSE/"
   },
 
   {
     name:"SQUARES IN MOTION",
+    category:"GENERATIVE ART",
     url:"https://yoshiyukitada.github.io/squares-in-motion/"
   },
 
   {
     name:"AIR / MOTION",
+    category:"MOVING IMAGES",
     url:"https://yoshiyukitada.github.io/air-motion/"
   },
 
   {
     name:"RED QUADRANT — 08",
+    category:"VISUAL EXPERIMENT",
     url:"https://yoshiyukitada.github.io/red-quadrant-08/"
   },
 
   {
     name:"WIND / ROTATION",
+    category:"GENERATIVE ART",
     url:"https://yoshiyukitada.github.io/WIND-ROTATION/"
   },
 
   {
     name:"COLOR FIELDS",
+    category:"GENERATIVE ART",
     url:"https://yoshiyukitada.github.io/color-fields/"
   },
 
   {
     name:"MONDRIAN COLOR STUDY",
+    category:"VISUAL EXPERIMENT",
     url:"https://yoshiyukitada.github.io/mondrian-color-study/"
   },
 
   {
     name:"ANOMALY",
+    category:"GENERATIVE ART",
     url:"https://yoshiyukitada.github.io/ANOMALY/"
   },
 
   {
     name:"ORDER",
+    category:"VISUAL EXPERIMENT",
     url:"https://yoshiyukitada.github.io/ORDER/"
   },
 
   {
     name:"MOVING EYES",
+    category:"MOVING IMAGES",
     url:"https://yoshiyukitada.github.io/moving-eyes/"
   },
 
   {
     name:"NEON FLOW",
+    category:"GENERATIVE ART",
     url:"https://yoshiyukitada.github.io/NEON-FLOW/"
   },
 
   {
     name:"LIQUID FLOW",
+    category:"GENERATIVE ART",
     url:"https://yoshiyukitada.github.io/LIQUID-FLOW/"
+  },
+
+  {
+    name:"CONCRETE PULSE 003",
+    category:"GENERATIVE ART / SOUND VISUAL",
+    url:"https://yoshiyukitada.github.io/CONCRETE-PULSE-003/"
   }
 
 ];
 
 
-/* GALLERY */
+/* CREATE GALLERY */
 
-const gallery=document.getElementById("gallery");
+const gallery = document.getElementById("gallery");
 
-document.getElementById("workCount").textContent=
-  "SELECTED WORKS — 01 / "+String(works.length).padStart(2,"0");
+works.forEach((work,index)=>{
 
-works.forEach((work,i)=>{
+  const number = String(index+1).padStart(2,"0");
 
-  const card=document.createElement("div");
-  card.className="work";
+  const card = document.createElement("div");
 
-  const preview=document.createElement("div");
-  preview.className="preview";
+  card.className = "work";
 
-  const iframe=document.createElement("iframe");
-  iframe.src=work.url;
-  iframe.title=work.name;
-  iframe.loading="lazy";
-  iframe.setAttribute("tabindex","-1");
-  iframe.setAttribute("allow","microphone; autoplay; fullscreen");
+  card.innerHTML = `
+    <div class="thumb">
+      <iframe
+        src="${work.url}"
+        title="${work.name}"
+        loading="lazy"
+        tabindex="-1">
+      </iframe>
+    </div>
 
-  preview.appendChild(iframe);
+    <div class="work-info">
+      <div class="work-title">
+        ${number} — ${work.name}
+      </div>
 
-  const info=document.createElement("div");
-  info.className="workInfo";
-
-  const name=document.createElement("span");
-  name.textContent=
-    String(i+1).padStart(2,"0")+" — "+work.name;
-
-  const view=document.createElement("small");
-  view.textContent="↗ VIEW";
-
-  info.appendChild(name);
-  info.appendChild(view);
-
-  card.appendChild(preview);
-  card.appendChild(info);
+      <div class="work-category">
+        ${work.category}
+      </div>
+    </div>
+  `;
 
   card.addEventListener("click",()=>{
-    openWork(i);
+    openViewer(work);
   });
 
   gallery.appendChild(card);
@@ -322,96 +487,115 @@ works.forEach((work,i)=>{
 });
 
 
-/* FULL SCREEN VIEWER */
+/* FULLSCREEN VIEWER */
 
-const viewer=document.getElementById("viewer");
-const frame=document.getElementById("frame");
-const external=document.getElementById("external");
+const viewer = document.getElementById("viewer");
+const viewerFrame = document.getElementById("viewerFrame");
+const viewerTitle = document.getElementById("viewerTitle");
 
-function openWork(i){
+function openViewer(work){
 
-  const work=works[i];
+  viewerFrame.src = work.url;
+  viewerTitle.textContent = work.name;
 
-  frame.src=work.url;
-  external.href=work.url;
+  viewer.classList.add("active");
 
-  viewer.classList.add("show");
-  document.body.style.overflow="hidden";
-
-}
-
-function closeWork(){
-
-  viewer.classList.remove("show");
-  frame.src="about:blank";
-
-  document.body.style.overflow="";
+  document.body.style.overflow = "hidden";
 
 }
 
-document.getElementById("close")
-  .addEventListener("click",closeWork);
+function closeViewer(){
 
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape")closeWork();
+  viewer.classList.remove("active");
+
+  viewerFrame.src = "about:blank";
+
+  document.body.style.overflow = "";
+
+}
+
+document.getElementById("closeViewer")
+  .addEventListener("click",closeViewer);
+
+document.addEventListener("keydown",(e)=>{
+
+  if(e.key==="Escape"){
+    closeViewer();
+  }
+
 });
 
 
-/* HERO GENERATIVE ART */
+/* HERO GENERATIVE ANIMATION */
 
-const canvas=document.getElementById("heroCanvas");
-const ctx=canvas.getContext("2d");
+const canvas = document.getElementById("heroCanvas");
+const ctx = canvas.getContext("2d");
 
-let t=0;
+let particles = [];
+let heroWidth = 0;
+let heroHeight = 0;
 
-function resize(){
+function resizeHero(){
 
-  const d=Math.min(window.devicePixelRatio||1,2);
+  const rect = canvas.getBoundingClientRect();
 
-  canvas.width=canvas.clientWidth*d;
-  canvas.height=canvas.clientHeight*d;
+  heroWidth = rect.width;
+  heroHeight = rect.height;
 
-}
+  canvas.width = heroWidth * devicePixelRatio;
+  canvas.height = heroHeight * devicePixelRatio;
 
-window.addEventListener("resize",resize);
-resize();
+  ctx.setTransform(
+    devicePixelRatio,0,0,devicePixelRatio,0,0
+  );
 
-function animate(){
+  particles = [];
 
-  const w=canvas.width;
-  const h=canvas.height;
+  for(let i=0;i<45;i++){
 
-  ctx.clearRect(0,0,w,h);
-
-  for(let i=0;i<35;i++){
-
-    ctx.beginPath();
-
-    for(let x=0;x<=w;x+=5){
-
-      const y=
-        h*.5+
-        Math.sin(x*.006+t+i*.13)*h*.15+
-        Math.sin(x*.002-t*.4+i*.2)*h*.12;
-
-      if(x===0)ctx.moveTo(x,y);
-      else ctx.lineTo(x,y);
-
-    }
-
-    ctx.strokeStyle=`rgba(255,255,255,${.08+i*.006})`;
-    ctx.lineWidth=1;
-    ctx.stroke();
+    particles.push({
+      x:Math.random()*heroWidth,
+      y:Math.random()*heroHeight,
+      speed:0.15+Math.random()*0.4,
+      size:1+Math.random()*2
+    });
 
   }
 
-  t+=.008;
+}
 
-  requestAnimationFrame(animate);
+function animateHero(){
+
+  ctx.clearRect(0,0,heroWidth,heroHeight);
+
+  particles.forEach(p=>{
+
+    p.x += p.speed;
+
+    if(p.x>heroWidth){
+      p.x=0;
+      p.y=Math.random()*heroHeight;
+    }
+
+    ctx.fillStyle="rgba(255,255,255,0.35)";
+
+    ctx.fillRect(
+      p.x,
+      p.y,
+      p.size,
+      p.size
+    );
+
+  });
+
+  requestAnimationFrame(animateHero);
 
 }
 
-animate();
+window.addEventListener("resize",resizeHero);
+
+resizeHero();
+animateHero();
 
 </script>
 
