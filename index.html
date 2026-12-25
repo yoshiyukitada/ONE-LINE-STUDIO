@@ -327,16 +327,14 @@ footer{
 
   <div class="section-heading">
     <h2>SELECTED WORKS</h2>
-    <span id="workCount">01 — 14</span>
+    <span id="workCount"></span>
   </div>
 
   <div class="gallery" id="gallery"></div>
 
   <div class="pagination" id="pagination"></div>
 
-  <div class="page-info" id="pageInfo">
-    PAGE 01 / 04
-  </div>
+  <div class="page-info" id="pageInfo"></div>
 
 </section>
 
@@ -373,15 +371,23 @@ footer{
 
 <script>
 
-/* WORK DATA */
+/* LATEST WORK */
 
 const latestWork = {
-  name:"CHROMATIC ORGANIC",
+  name:"COBALT FUSION — 006",
   category:"GENERATIVE ART",
-  url:"https://yoshiyukitada.github.io/CHROMATIC-ORGANIC/"
+  url:"https://yoshiyukitada.github.io/COBALT-FUSION/"
 };
 
+/* EXISTING WORKS */
+
 const works = [
+
+{
+name:"CHROMATIC ORGANIC",
+category:"GENERATIVE ART",
+url:"https://yoshiyukitada.github.io/CHROMATIC-ORGANIC/"
+},
 
 {
 name:"PIXEL PAUSE",
@@ -463,33 +469,23 @@ url:"https://yoshiyukitada.github.io/QUADRANT-08/"
 
 ];
 
-
-/* RANDOM ORDER
-   Latest work is always first.
-   All other works are shuffled once per visit.
-*/
+/* RANDOM ORDER — LATEST ALWAYS FIRST */
 
 function shuffle(array){
-
   const result=[...array];
 
   for(let i=result.length-1;i>0;i--){
-
     const j=Math.floor(Math.random()*(i+1));
-
     [result[i],result[j]]=[result[j],result[i]];
-
   }
 
   return result;
-
 }
 
 const displayWorks=[
   latestWork,
   ...shuffle(works)
 ];
-
 
 /* PAGINATION */
 
@@ -501,7 +497,10 @@ let currentPage=1;
 const gallery=document.getElementById("gallery");
 const pagination=document.getElementById("pagination");
 const pageInfo=document.getElementById("pageInfo");
+const workCount=document.getElementById("workCount");
 
+workCount.textContent=
+  `01 — ${String(displayWorks.length).padStart(2,"0")}`;
 
 /* CREATE WORK CARD */
 
@@ -546,24 +545,18 @@ function createCard(work,index){
   return card;
 }
 
-
-/* DISPLAY CURRENT PAGE */
+/* DISPLAY PAGE */
 
 function showPage(page,scroll=true){
 
   currentPage=page;
-
   gallery.innerHTML="";
 
   const start=(page-1)*itemsPerPage;
   const end=Math.min(start+itemsPerPage,displayWorks.length);
 
   for(let i=start;i<end;i++){
-
-    gallery.appendChild(
-      createCard(displayWorks[i],i)
-    );
-
+    gallery.appendChild(createCard(displayWorks[i],i));
   }
 
   updatePagination();
@@ -572,16 +565,12 @@ function showPage(page,scroll=true){
     `PAGE ${String(page).padStart(2,"0")} / ${String(totalPages).padStart(2,"0")}`;
 
   if(scroll){
-
     document.querySelector(".section").scrollIntoView({
       behavior:"smooth",
       block:"start"
     });
-
   }
-
 }
-
 
 /* PAGINATION BUTTONS */
 
@@ -593,7 +582,6 @@ function updatePagination(){
 
   prev.className="page-button page-arrow";
   prev.textContent="‹";
-  prev.setAttribute("aria-label","Previous page");
   prev.disabled=currentPage===1;
   prev.style.opacity=currentPage===1?".3":"1";
 
@@ -619,14 +607,12 @@ function updatePagination(){
     });
 
     pagination.appendChild(button);
-
   }
 
   const next=document.createElement("button");
 
   next.className="page-button page-arrow";
   next.textContent="›";
-  next.setAttribute("aria-label","Next page");
   next.disabled=currentPage===totalPages;
   next.style.opacity=currentPage===totalPages?".3":"1";
 
@@ -635,9 +621,7 @@ function updatePagination(){
   });
 
   pagination.appendChild(next);
-
 }
-
 
 /* FULL SCREEN VIEWER */
 
@@ -652,17 +636,13 @@ function openViewer(work){
 
   viewer.classList.add("active");
   document.body.style.overflow="hidden";
-
 }
 
 function closeViewer(){
 
   viewer.classList.remove("active");
-
   viewerFrame.src="about:blank";
-
   document.body.style.overflow="";
-
 }
 
 document.getElementById("closeViewer")
@@ -671,7 +651,6 @@ document.getElementById("closeViewer")
 document.addEventListener("keydown",(e)=>{
   if(e.key==="Escape") closeViewer();
 });
-
 
 /* HERO ANIMATION */
 
@@ -699,16 +678,13 @@ function resizeHero(){
   particles=[];
 
   for(let i=0;i<45;i++){
-
     particles.push({
       x:Math.random()*heroWidth,
       y:Math.random()*heroHeight,
       speed:0.15+Math.random()*0.4,
       size:1+Math.random()*2
     });
-
   }
-
 }
 
 function animateHero(){
@@ -726,18 +702,15 @@ function animateHero(){
 
     ctx.fillStyle="rgba(255,255,255,0.35)";
     ctx.fillRect(p.x,p.y,p.size,p.size);
-
   });
 
   requestAnimationFrame(animateHero);
-
 }
 
 window.addEventListener("resize",resizeHero);
 
 resizeHero();
 animateHero();
-
 
 /* INITIAL PAGE */
 
