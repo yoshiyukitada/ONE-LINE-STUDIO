@@ -187,9 +187,7 @@ header{
   color:#fff;
 }
 
-.page-button.active:hover{
-  color:#080808;
-}
+.page-button.active:hover{color:#080808}
 
 .page-arrow{
   border:0;
@@ -327,7 +325,7 @@ footer{
 
   <div class="section-heading">
     <h2>SELECTED WORKS</h2>
-    <span>01 — 12</span>
+    <span>01 — 14</span>
   </div>
 
   <div class="gallery" id="gallery"></div>
@@ -335,7 +333,7 @@ footer{
   <div class="pagination" id="pagination"></div>
 
   <div class="page-info" id="pageInfo">
-    PAGE 01 / 03
+    PAGE 01 / 04
   </div>
 
 </section>
@@ -356,14 +354,6 @@ footer{
 
     <a href="https://www.instagram.com/tada_yoshiyuki/" target="_blank">
       INSTAGRAM — CONTEMPORARY ART
-    </a>
-
-    <a href="https://www.instagram.com/" target="_blank">
-      INSTAGRAM — GENERATIVE ART / MOVING IMAGES
-    </a>
-
-    <a href="https://github.com/yoshiyukitada" target="_blank">
-      GITHUB
     </a>
 
   </div>
@@ -457,20 +447,20 @@ url:"https://yoshiyukitada.github.io/NEON-FLOW/"
 name:"LIQUID FLOW",
 category:"GENERATIVE ART",
 url:"https://yoshiyukitada.github.io/LIQUID-FLOW/"
-}
-
-
-{
-  name: "QUADRANT-08",
-  category: "Generative Art",
-  url: "https://yoshiyukitada.github.io/QUADRANT-08/"
 },
+
 {
-  name: "QUADRANT PATTERN",
-  category: "Generative Art",
-  url: "https://yoshiyukitada.github.io/QUADRANT-PATTERN/"
+name:"QUADRANT-08",
+category:"GENERATIVE ART",
+url:"https://yoshiyukitada.github.io/QUADRANT-08/"
+},
+
+{
+name:"QUADRANT PATTERN",
+category:"GENERATIVE ART",
+url:"https://yoshiyukitada.github.io/QUADRANT-PATTERN/"
 }
-  
+
 ];
 
 
@@ -544,9 +534,7 @@ function showPage(page){
   const end=Math.min(start+itemsPerPage,works.length);
 
   for(let i=start;i<end;i++){
-
     gallery.appendChild(createCard(works[i],i));
-
   }
 
   updatePagination();
