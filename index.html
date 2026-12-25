@@ -187,7 +187,9 @@ header{
   color:#fff;
 }
 
-.page-button.active:hover{color:#080808}
+.page-button.active:hover{
+  color:#080808;
+}
 
 .page-arrow{
   border:0;
@@ -201,8 +203,6 @@ header{
   letter-spacing:2px;
   margin-top:17px;
 }
-
-/* ABOUT */
 
 .about{
   border-top:1px solid #333;
@@ -250,8 +250,6 @@ footer{
   letter-spacing:2px;
   color:#777;
 }
-
-/* FULLSCREEN VIEWER */
 
 .viewer{
   display:none;
@@ -329,14 +327,16 @@ footer{
 
   <div class="section-heading">
     <h2>SELECTED WORKS</h2>
-    <span>01 — 14</span>
+    <span id="workCount">01 — 14</span>
   </div>
 
   <div class="gallery" id="gallery"></div>
 
   <div class="pagination" id="pagination"></div>
 
-  <div class="page-info" id="pageInfo"></div>
+  <div class="page-info" id="pageInfo">
+    PAGE 01 / 04
+  </div>
 
 </section>
 
@@ -353,7 +353,7 @@ footer{
   <p><strong>YOSHIYUKI TADA — JAPAN</strong></p>
 
   <div class="about-links">
-    <a href="https://www.instagram.com/tada_yoshiyuki/" target="_blank">
+    <a href="https://www.instagram.com/tada_yoshiyuki/" target="_blank" rel="noopener">
       INSTAGRAM — CONTEMPORARY ART
     </a>
   </div>
@@ -374,6 +374,12 @@ footer{
 <script>
 
 /* WORK DATA */
+
+const latestWork = {
+  name:"CHROMATIC ORGANIC",
+  category:"GENERATIVE ART",
+  url:"https://yoshiyukitada.github.io/CHROMATIC-ORGANIC/"
+};
 
 const works = [
 
@@ -453,21 +459,42 @@ url:"https://yoshiyukitada.github.io/LIQUID-FLOW/"
 name:"QUADRANT-08",
 category:"GENERATIVE ART",
 url:"https://yoshiyukitada.github.io/QUADRANT-08/"
-},
-
-{
-name:"CHROMATIC ORGANIC",
-category:"GENERATIVE ART / MOVING IMAGES",
-url:"https://yoshiyukitada.github.io/CHROMATIC-ORGANIC/"
 }
 
+];
+
+
+/* RANDOM ORDER
+   Latest work is always first.
+   All other works are shuffled once per visit.
+*/
+
+function shuffle(array){
+
+  const result=[...array];
+
+  for(let i=result.length-1;i>0;i--){
+
+    const j=Math.floor(Math.random()*(i+1));
+
+    [result[i],result[j]]=[result[j],result[i]];
+
+  }
+
+  return result;
+
+}
+
+const displayWorks=[
+  latestWork,
+  ...shuffle(works)
 ];
 
 
 /* PAGINATION */
 
 const itemsPerPage=4;
-const totalPages=Math.ceil(works.length/itemsPerPage);
+const totalPages=Math.ceil(displayWorks.length/itemsPerPage);
 
 let currentPage=1;
 
@@ -507,8 +534,6 @@ function createCard(work,index){
     openViewer(work);
   });
 
-  // Load only four thumbnails on current page
-
   const frame=document.createElement("iframe");
 
   frame.src=work.url;
@@ -524,17 +549,21 @@ function createCard(work,index){
 
 /* DISPLAY CURRENT PAGE */
 
-function showPage(page){
+function showPage(page,scroll=true){
 
   currentPage=page;
 
   gallery.innerHTML="";
 
   const start=(page-1)*itemsPerPage;
-  const end=Math.min(start+itemsPerPage,works.length);
+  const end=Math.min(start+itemsPerPage,displayWorks.length);
 
   for(let i=start;i<end;i++){
-    gallery.appendChild(createCard(works[i],i));
+
+    gallery.appendChild(
+      createCard(displayWorks[i],i)
+    );
+
   }
 
   updatePagination();
@@ -542,10 +571,14 @@ function showPage(page){
   pageInfo.textContent=
     `PAGE ${String(page).padStart(2,"0")} / ${String(totalPages).padStart(2,"0")}`;
 
-  document.querySelector(".section").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+  if(scroll){
+
+    document.querySelector(".section").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
+  }
 
 }
 
@@ -586,6 +619,7 @@ function updatePagination(){
     });
 
     pagination.appendChild(button);
+
   }
 
   const next=document.createElement("button");
@@ -605,7 +639,7 @@ function updatePagination(){
 }
 
 
-/* FULLSCREEN VIEWER */
+/* FULL SCREEN VIEWER */
 
 const viewer=document.getElementById("viewer");
 const viewerFrame=document.getElementById("viewerFrame");
@@ -624,6 +658,7 @@ function openViewer(work){
 function closeViewer(){
 
   viewer.classList.remove("active");
+
   viewerFrame.src="about:blank";
 
   document.body.style.overflow="";
@@ -706,7 +741,7 @@ animateHero();
 
 /* INITIAL PAGE */
 
-showPage(1);
+showPage(1,false);
 
 </script>
 
